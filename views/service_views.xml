@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_spraying_service_tree" model="ir.ui.view">
+        <field name="name">drone.spraying.service.tree</field>
+        <field name="model">drone.spraying.service</field>
+        <field name="arch" type="xml">
+            <list string="Spraying Services">
+                <field name="name"/>
+                <field name="service_type"/>
+                <field name="price"/>
+                <field name="price_unit"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_spraying_service_form" model="ir.ui.view">
+        <field name="name">drone.spraying.service.form</field>
+        <field name="model">drone.spraying.service</field>
+        <field name="arch" type="xml">
+            <form string="Spraying Service">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Drone Pesticide Spraying"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="service_type"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <label for="price"/>
+                            <div class="o_row">
+                                <field name="price"/>
+                                <field name="price_unit" class="oe_inline"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <group string="Description">
+                        <field name="description" placeholder="Describe the service, chemical requirements, dosage rates..." nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_spraying_service_search" model="ir.ui.view">
+        <field name="name">drone.spraying.service.search</field>
+        <field name="model">drone.spraying.service</field>
+        <field name="arch" type="xml">
+            <search string="Search Services">
+                <field name="name"/>
+                <field name="service_type"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Service Type" name="group_by_type" context="{'group_by': 'service_type'}"/>
+                    <filter string="Price Unit" name="group_by_price_unit" context="{'group_by': 'price_unit'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_spraying_service" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">drone.spraying.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_service_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define a Spraying Service!
+            </p>
+            <p>
+                Configure services like pesticide, fertilizer, or crop protection spraying, and set their unit rates.
+            </p>
+        </field>
+    </record>
+</odoo>

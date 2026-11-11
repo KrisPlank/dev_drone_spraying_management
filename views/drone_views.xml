@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_spraying_drone_tree" model="ir.ui.view">
+        <field name="name">drone.spraying.drone.tree</field>
+        <field name="model">drone.spraying.drone</field>
+        <field name="arch" type="xml">
+            <list string="Drones">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="manufacturer"/>
+                <field name="model"/>
+                <field name="registration_no"/>
+                <field name="tank_capacity"/>
+                <field name="status" widget="badge" decoration-success="status == 'available'" decoration-info="status == 'scheduled'" decoration-warning="status == 'in_operation'" decoration-danger="status == 'maintenance'" decoration-muted="status == 'out_of_service'"/>
+                <field name="total_flight_hours"/>
+                <field name="hours_until_next_service"/>
+                <field name="last_maintenance_date"/>
+                <field name="next_maintenance_date"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_spraying_drone_form" model="ir.ui.view">
+        <field name="name">drone.spraying.drone.form</field>
+        <field name="model">drone.spraying.drone</field>
+        <field name="arch" type="xml">
+            <form string="Drone">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="available,scheduled,in_operation,maintenance,out_of_service" clickable="True"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-play-circle">
+                            <field name="job_count" widget="statinfo" string="Jobs"/>
+                        </button>
+                        <button name="action_view_maintenance" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="code" placeholder="Drone Code e.g. DRON-001"/>
+                        </h1>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Drone Name e.g. Agri-Copter 5000"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Specifications">
+                            <field name="manufacturer" placeholder="e.g. DJI"/>
+                            <field name="model" placeholder="e.g. Agras T40"/>
+                            <field name="serial_no" placeholder="e.g. SN123456789"/>
+                            <field name="registration_no" placeholder="e.g. REG-2026-XYZ"/>
+                            <field name="tank_capacity"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Operational Dates &amp; Service">
+                            <field name="purchase_date"/>
+                            <field name="last_maintenance_date" readonly="1"/>
+                            <field name="next_maintenance_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Next Service Planning" name="service_planning">
+                            <group>
+                                <field name="next_service_description" placeholder="Describe next planned servicing, e.g. Battery calibration, nozzle cleaning..."/>
+                            </group>
+                        </page>
+                        <page string="Flying Stats &amp; Tracking" name="flying_tracking">
+                            <group>
+                                <group string="Flying Statistics">
+                                    <field name="total_flight_hours"/>
+                                    <field name="flight_hours_since_service"/>
+                                </group>
+                                <group string="Service Interval">
+                                    <field name="service_interval_hours"/>
+                                    <field name="hours_until_next_service"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Warranty Details" name="warranty">
+                            <group>
+                                <group>
+                                    <field name="warranty_provider" placeholder="e.g. DJI Authorized Service Center"/>
+                                    <field name="warranty_start_date"/>
+                                    <field name="warranty_end_date"/>
+                                </group>
+                                <group>
+                                    <field name="warranty_details" placeholder="Detailed warranty terms, inclusions, coverage..."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Document Details" name="documents">
+                            <group>
+                                <group string="Registration &amp; Insurance">
+                                    <field name="registration_doc" filename="registration_doc_name"/>
+                                    <field name="registration_doc_name" invisible="1"/>
+                                    
+                                    <field name="insurance_policy_no" placeholder="e.g. INS-90182"/>
+                                    <field name="insurance_expiry_date"/>
+                                    <field name="insurance_doc" filename="insurance_doc_name"/>
+                                    <field name="insurance_doc_name" invisible="1"/>
+                                </group>
+                                <group string="Flight Permit">
+                                    <field name="flight_permit_no" placeholder="e.g. PERMIT-302"/>
+                                    <field name="permit_expiry_date"/>
+                                    <field name="permit_doc" filename="permit_doc_name"/>
+                                    <field name="permit_doc_name" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Battery cycles, physical damage records, configuration notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_drone_spraying_drone_kanban" model="ir.ui.view">
+        <field name="name">drone.spraying.drone.kanban</field>
+        <field name="model">drone.spraying.drone</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-bold fs-5 text-primary"><field name="name"/></span>
+                                <span class="badge text-bg-secondary"><field name="code"/></span>
+                            </div>
+                            <div class="text-muted small flex-grow-1">
+                                <div><strong>Model:</strong> <field name="manufacturer"/> <field name="model"/></div>
+                                <div><strong>Reg No:</strong> <field name="registration_no"/></div>
+                                <div><strong>Tank Capacity:</strong> <field name="tank_capacity"/> L</div>
+                            </div>
+                            <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                                <field name="status" widget="label_selection" options="{'classes': {'available': 'success', 'scheduled': 'info', 'in_operation': 'warning', 'maintenance': 'danger', 'out_of_service': 'muted'}}"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_spraying_drone_search" model="ir.ui.view">
+        <field name="name">drone.spraying.drone.search</field>
+        <field name="model">drone.spraying.drone</field>
+        <field name="arch" type="xml">
+            <search string="Search Drones">
+                <field name="name" string="Drone Name/Code" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="manufacturer"/>
+                <field name="model"/>
+                <field name="registration_no"/>
+                <field name="status"/>
+                <filter string="Available" name="status_available" domain="[('status', '=', 'available')]"/>
+                <filter string="Maintenance" name="status_maintenance" domain="[('status', '=', 'maintenance')]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Manufacturer" name="group_by_manufacturer" context="{'group_by': 'manufacturer'}"/>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_spraying_drone" model="ir.actions.act_window">
+        <field name="name">Drones</field>
+        <field name="res_model">drone.spraying.drone</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_drone_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a Spraying Drone!
+            </p>
+            <p>
+                Manage your drone inventory list, record tank volume specifications, and track service history status.
+            </p>
+        </field>
+    </record>
+</odoo>

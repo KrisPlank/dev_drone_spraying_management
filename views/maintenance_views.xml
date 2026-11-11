@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_spraying_maintenance_tree" model="ir.ui.view">
+        <field name="name">drone.spraying.maintenance.tree</field>
+        <field name="model">drone.spraying.maintenance</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Logs" decoration-info="state == 'draft'" decoration-warning="state == 'in_progress'" decoration-success="state == 'completed'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="drone_id"/>
+                <field name="maintenance_type"/>
+                <field name="maintenance_date"/>
+                <field name="next_maintenance_date"/>
+                <field name="cost"/>
+                <field name="technician"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_spraying_maintenance_form" model="ir.ui.view">
+        <field name="name">drone.spraying.maintenance.form</field>
+        <field name="model">drone.spraying.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Log">
+                <header>
+                    <button name="action_start" string="Start Service" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_complete" string="Complete Service" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('completed', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Drone Asset">
+                            <field name="drone_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="maintenance_type" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                        <group string="Timeline &amp; Cost">
+                            <field name="maintenance_date" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="next_maintenance_date" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="cost" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="technician" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description &amp; Action Notes" name="description">
+                            <field name="description" placeholder="Specify parts replaced, batteries cycled, firmware upgraded..." readonly="state in ('completed', 'cancelled')"/>
+                        </page>
+                        <page string="Internal Notes" name="notes">
+                            <field name="notes" placeholder="Remarks..." readonly="state in ('completed', 'cancelled')"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_spraying_maintenance_search" model="ir.ui.view">
+        <field name="name">drone.spraying.maintenance.search</field>
+        <field name="model">drone.spraying.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance Logs">
+                <field name="name" string="Maintenance Number" filter_domain="['|', ('name', 'ilike', self), ('drone_id.name', 'ilike', self)]"/>
+                <field name="drone_id"/>
+                <field name="maintenance_type"/>
+                <field name="state"/>
+                <filter string="Draft" name="state_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="In Progress" name="state_in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Completed" name="state_completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="state_cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <group>
+                    <filter string="Drone" name="group_by_drone" context="{'group_by': 'drone_id'}"/>
+                    <filter string="Maintenance Type" name="group_by_type" context="{'group_by': 'maintenance_type'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_spraying_maintenance" model="ir.actions.act_window">
+        <field name="name">Maintenance logs</field>
+        <field name="res_model">drone.spraying.maintenance</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_maintenance_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record Drone Maintenance!
+            </p>
+            <p>
+                Log routine checkups, parts changes, repair charges, and trigger automated drone state changes.
+            </p>
+        </field>
+    </record>
+</odoo>

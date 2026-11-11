@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <template id="report_spraying_job_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif; color: #333333; font-size: 13px;">
+                        
+                        <!-- Title -->
+                        <div class="text-center mb-4">
+                            <h2 style="color: #2d6a4f; font-weight: bold; margin-bottom: 5px;">DRONE SPRAYING SERVICE REPORT</h2>
+                            <h4 style="color: #52b788; font-weight: bold; font-family: monospace; margin: 0;"><span t-field="o.name"/></h4>
+                        </div>
+
+                        <!-- 1. Customer & Land details -->
+                        <table class="table table-bordered mb-4" style="border-color: #dee2e6;">
+                            <thead>
+                                <tr style="background-color: #e8f5e9; color: #2d6a4f;">
+                                    <th colspan="2" style="font-weight: bold; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Farmer &amp; Land Details</th>
+                                    <th colspan="2" style="font-weight: bold; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Service Configuration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="width: 25%;"><strong>Farmer Name:</strong></td>
+                                    <td style="width: 25%;"><span t-field="o.farmer_id.name"/></td>
+                                    <td style="width: 25%;"><strong>Service Selected:</strong></td>
+                                    <td style="width: 25%;"><span t-field="o.service_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Village / City:</strong></td>
+                                    <td><span t-field="o.farmer_id.village"/> / <span t-field="o.farmer_id.city"/></td>
+                                    <td><strong>Crop &amp; Variety:</strong></td>
+                                    <td><span t-field="o.crop"/> / <span t-field="o.field_id.crop_variety"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Field Name / Code:</strong></td>
+                                    <td><span t-field="o.field_id.name"/> (<span t-field="o.field_id.code"/>)</td>
+                                    <td><strong>Target/Planned Area:</strong></td>
+                                    <td><span t-field="o.planned_area"/> Acres</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- 2. Assignment & Flight Operations details -->
+                        <table class="table table-bordered mb-4" style="border-color: #dee2e6;">
+                            <thead>
+                                <tr style="background-color: #e8f5e9; color: #2d6a4f;">
+                                    <th colspan="2" style="font-weight: bold; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Flight Assignment</th>
+                                    <th colspan="2" style="font-weight: bold; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;">Operational Weather Logs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="width: 25%;"><strong>Assigned Pilot:</strong></td>
+                                    <td style="width: 25%;"><span t-field="o.pilot_id.name"/></td>
+                                    <td style="width: 25%;"><strong>Actual Area Sprayed:</strong></td>
+                                    <td style="width: 25%;"><span t-field="o.actual_area"/> Acres</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Drone Code/Name:</strong></td>
+                                    <td><span t-field="o.drone_id.code"/> / <span t-field="o.drone_id.name"/></td>
+                                    <td><strong>Time Window:</strong></td>
+                                    <td><span t-field="o.start_time"/> - <span t-field="o.end_time"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Scheduled Date:</strong></td>
+                                    <td><span t-field="o.scheduled_date" t-options='{"widget": "datetime"}'/></td>
+                                    <td><strong>Weather Condition:</strong></td>
+                                    <td><span t-field="o.weather"/>, <span t-field="o.temperature"/> °C</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Propeller &amp; Tank:</strong></td>
+                                    <td>Tank Capacity: <span t-field="o.drone_id.tank_capacity"/> L</td>
+                                    <td><strong>Wind Speed:</strong></td>
+                                    <td><span t-field="o.wind_speed"/> km/h</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- 3. Financial & Quantity Details -->
+                        <div class="row mb-4">
+                            <div class="col-8">
+                                <p><strong>Operational Remarks &amp; Notes:</strong></p>
+                                <div class="border p-2 rounded-2" style="min-height: 80px; background-color: #fcfcfc; border-color: #dee2e6;">
+                                    <span t-field="o.remarks"/>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <table class="table table-sm table-borderless">
+                                    <tr class="border-bottom">
+                                        <td><strong>Rate:</strong></td>
+                                        <td class="text-end">₹<span t-field="o.rate"/></td>
+                                    </tr>
+                                    <tr class="border-bottom">
+                                        <td><strong>Base Amount:</strong></td>
+                                        <td class="text-end">₹<span t-field="o.service_amount"/></td>
+                                    </tr>
+                                    <tr t-if="o.extra_charges" class="border-bottom">
+                                        <td><strong>Extra Charges:</strong></td>
+                                        <td class="text-end">₹<span t-field="o.extra_charges"/></td>
+                                    </tr>
+                                    <tr t-if="o.discount" class="border-bottom text-danger">
+                                        <td><strong>Discount:</strong></td>
+                                        <td class="text-end">-₹<span t-field="o.discount"/></td>
+                                    </tr>
+                                    <tr t-if="o.tax_amount" class="border-bottom">
+                                        <td><strong>Taxes:</strong></td>
+                                        <td class="text-end">₹<span t-field="o.tax_amount"/></td>
+                                    </tr>
+                                    <tr class="border-bottom" style="font-size: 15px; color: #2d6a4f;">
+                                        <td><strong>Total:</strong></td>
+                                        <td class="text-end"><strong>₹<span t-field="o.total_amount"/></strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 4. Photos -->
+                        <div class="row mb-5" t-if="o.photo_before or o.photo_after">
+                            <div class="col-6 text-center" t-if="o.photo_before">
+                                <p class="small text-muted mb-1">Pre-spray Crop Area</p>
+                                <img t-attf-src="data:image/png;base64,#{o.photo_before}" style="max-height: 200px; width: auto; border: 1px solid #dee2e6; border-radius: 6px;"/>
+                            </div>
+                            <div class="col-6 text-center" t-if="o.photo_after">
+                                <p class="small text-muted mb-1">Post-spray Audit Area</p>
+                                <img t-attf-src="data:image/png;base64,#{o.photo_after}" style="max-height: 200px; width: auto; border: 1px solid #dee2e6; border-radius: 6px;"/>
+                            </div>
+                        </div>
+
+                        <!-- 5. Signatures -->
+                        <div class="row mt-5 pt-4 text-center">
+                            <div class="col-6">
+                                <div style="border-top: 1.5px solid #2d6a4f; width: 80%; margin: 0 auto; padding-top: 5px;">
+                                    <strong>Pilot Signature</strong>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div style="border-top: 1.5px solid #2d6a4f; width: 80%; margin: 0 auto; padding-top: 5px;">
+                                    <strong>Farmer Acknowledgement</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

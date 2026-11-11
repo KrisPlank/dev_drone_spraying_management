@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Spraying Service Management | Odoo Apps</title>
+    <meta name="description"
+        content="Run an agricultural drone spraying service in Odoo: website booking and tracking for farmers, drone and pilot fleet records, clash-free scheduling, field operation logs with photos, automatic pricing and invoicing.">
+    <meta name="keywords"
+        content="Drone Spraying Service Management, Odoo drone spraying, agricultural drone, crop spraying software, pilot management, drone fleet, spraying job scheduling, farmer portal, agri service invoicing">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <!-- heading & description -->
+        <section id="dev_intro" class="mt-2">
+            <div class="product-card shadow-lg p-3" style="border-radius: 14px;">
+                <div class="card-body text-center mt-3">
+                    <h2 class="card-title" style="color: #015d65;">
+                        Drone Spraying Service Management
+                    </h2>
+                    <img src="images/seprator.png" alt="seprator" width=250 />
+                    <p class="card-text description mt-2"
+                        style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px; text-align: justify;">
+                        Drone Spraying Service Management Odoo App runs an agricultural drone spraying business end to end, from the booking a farmer makes on your website to the invoice you raise once the field is sprayed.
+                    </p>
+                    <p class="card-text description"
+                        style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px; text-align: justify;">
+                        Farmers pick a field, a service and a time slot on your site, or register themselves if they are new, and the request lands in your pipeline straight away. Your team confirms it, assigns a drone and a pilot, and one button turns it into a scheduled job. The same drone or pilot cannot be booked twice within a two hour window, so a clash is caught before anyone drives out.
+                    </p>
+                    <p class="card-text description"
+                        style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px; text-align: justify;">
+                        Out in the field the pilot records the area actually covered, the spray used, the weather and a picture before and after. The charge is worked out from your own rates, the invoice follows with one click, and the farmer can watch the whole thing from a tracking page using nothing but the request number.
+                    </p>
+                    <p class="card-text description"
+                        style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px; text-align: justify;">
+                        Built for spraying contractors and agri-service companies who run their own drones and pilots and want the paperwork to keep up with the flying.
+                    </p>
+                    <div class="row my-3 text-center">
+                        <div class="col">
+                            <span class="btn btn-primary"
+                                style="border:1px solid #015d65; padding:.375rem .75rem; font-size:1rem; line-height:1.5; border-radius:.25rem; background-color:#015d65;">
+                                <i class="fa fa-check"></i>
+                                <span>Community</span>
+                            </span>
+                            <span class="btn btn-primary"
+                                style="border:1px solid #015d65; padding:.375rem .75rem; font-size:1rem; line-height:1.5; border-radius:.25rem; background-color:#015d65;">
+                                <i class="fa fa-check"></i>
+                                <span>Enterprise</span>
+                            </span>
+                            <span class="btn btn-primary"
+                                style="border:1px solid #015d65; padding:.375rem .75rem; font-size:1rem; line-height:1.5; border-radius:.25rem; background-color:#015d65;">
+                                <i class="fa fa-check"></i>
+                                <span>Odoo.sh</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- features -->
+        <section id="dev_features" class="mt-4">
+            <div class="text-center">
+                <p class="mb-0" style="color: #015d65; font-weight: 600; font-size: 25px;">FEATURES</p>
+                <img src="images/seprator.png" alt="seprator" width=150 />
+            </div>
+            <section style="background-color:#f5f6f7; padding:32px 20px; margin-top:16px; border-radius:14px;">
+                <div style="max-width:1200px; margin-left:auto; margin-right:auto;">
+                    <div class="row">
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-globe" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Website Booking Page</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Farmers request a spraying service from your own site, choosing the field, the service, a date and a time slot.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-user-plus" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Self Registration Online</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">A farmer who is not on file yet can register and add their first field in the same step, without ringing you.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-search" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Track By Reference</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Farmers check progress with their request number and see the stage, the assigned drone and pilot, and the result.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-camera" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Before And After Photos</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Once a job is closed the pre-spray and post-spray pictures appear on the tracking page as evidence for the farmer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-address-book-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Farmer Records</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Keep each farmer's contact details, village and address together, with a reference code assigned automatically.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-link" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Contact Created Automatically</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Saving a farmer creates the matching Odoo contact and keeps it in step, so there is always someone to invoice.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-map-marker" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Fields With Coordinates</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Record each field's area, unit, crop, variety, growth stage, village and map coordinates under its owner.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-tags" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Services And Pricing</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Define each spraying service and price it per acre, per hectare, or as one fixed price for the job.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-plane" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Drone Fleet Register</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Hold every drone with its manufacturer, model, serial, registration number, tank capacity and current status.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-file-archive-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Drone Paperwork Kept</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Warranty, insurance policy, registration certificate and flight permit, with expiry dates and the documents attached.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-clock-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Flight Hours Counted</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Completed jobs add up into total flying hours and hours since the last service, so nothing has to be guessed.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-wrench" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Service Due Warning</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Set a service interval per drone and see how many flying hours are left before the next one falls due.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-id-card-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Pilot Records</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Certification number, expiry date, experience and contact details for every pilot, with their current status.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-exclamation-triangle" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Licence Expiry Flagged</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">A pilot's certification shows as valid, expiring soon or expired on its own as the date approaches.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-ban" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Expired Pilot Stood Down</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">When a certificate lapses the pilot is moved to inactive, so nobody puts them on a job by mistake.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-inbox" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Request Pipeline</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Every booking moves through draft, submitted, confirmed, scheduled and completed, with the stage always on screen.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-magic" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">One Click Job Creation</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Turn a confirmed request into a scheduled job carrying the farmer, field, service, rate and assignment across.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-random" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Preferred Slot Honoured</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">The morning, afternoon or evening the farmer asked for becomes a real scheduled time on the job.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-calendar" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Spraying Calendar</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">See every job on a day, week, month or year calendar and narrow it down by drone, pilot or stage.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-shield" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">No Double Booking</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">The same drone or pilot cannot be booked twice within a two hour window. The clashing job is named and the save refused.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-thermometer-half" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Weather Logged</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Record the weather, temperature and wind speed for each job, which matters when a spray is questioned later.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-tint" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Spray Quantity Recorded</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Log how much was used, in litres or kilograms, alongside the area actually covered on the day.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-picture-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Photos Are Required</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">A job cannot be started without the before picture and cannot be closed without the after one.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-check-square-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Area Needs Approval</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Spraying more than the field's registered area is refused unless a manager signs it off first.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-calculator" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Price Worked Out</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">The charge follows the service's pricing basis and the area actually sprayed, with extras, discount and tax on top.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-file-text-o" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Invoice From The Job</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">One button raises the customer invoice against the farmer's contact once the job is marked done.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-print" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Printable Job Sheet</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Print a service document with farmer, field, assignment, weather, charges and space for both signatures.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-toggle-on" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Statuses Move Themselves</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Starting, finishing or cancelling a job sets the drone and pilot status, so availability is always current.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-medkit" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Maintenance Logs</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Record routine services, battery and motor work or repairs against a drone, with the cost and the technician.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-power-off" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Drone Off The Roster</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Starting a service takes the drone off duty. Finishing it puts the drone back and updates its service dates.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-tachometer" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Operations Dashboard</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Request, job and invoice counters with recent activity, all on one screen you can click straight through.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-filter" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Filter The Dashboard</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Narrow every figure to one farmer and to today, this week, this month or a date range you choose.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-bar-chart" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Four Analysis Views</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Study jobs, drone use, farmer history and revenue as a graph or a cross-table, whichever reads better.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="margin-bottom: 24px">
+                        <div
+                            style="background-color:#ffffff; border:1px solid #dfe3e4; border-radius:10px; padding:24px; min-height:120px;">
+                            <div
+                                style="background-color:#015d65; width:64px; height:64px; border-radius:10px; text-align:center; line-height:64px; float:left; margin-right:20px;">
+                                <i class="fa fa-key" style="color:#ffffff; font-size:28px; line-height:64px"></i>
+                            </div>
+                            <div style="overflow:hidden">
+                                <h3 style="color:#015d65; margin:0 0 8px 0; font-size:22px; font-weight:700; line-height:1.2">Two Access Levels</h3>
+                                <p style="color:#555555; margin:0; font-size:15px; line-height:1.55">Staff can read the records and work on requests and jobs. Managers can change everything, including the fleet.</p>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- tabs -->
+        <section id="tabs" class="mt-5">
+            <ul class="nav nav-tabs justify-content-center pb-2" role="tablist">
+                <li class="nav-item rounded mx-1"
+                    style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px;">
+                    <a class="nav-link active rounded"
+                        style="color:#015d65; cursor:pointer; border:1px solid #015d65 !important; padding:10px 20px; display:block; text-decoration:none;"
+                        data-bs-toggle="tab" type="button" href="#Configurations">
+                        Screens &amp; Configuration
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65; cursor:pointer; border:1px solid #015d65 !important; padding:10px 20px; display:block; text-decoration:none;"
+                        data-bs-toggle="tab" type="button" href="#Release">
+                        Releases
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65; cursor:pointer; border:1px solid #015d65 !important; padding:10px 20px; display:block; text-decoration:none;"
+                        data-bs-toggle="tab" type="button" href="#faqs">
+                        FAQs
+                    </a>
+                </li>
+                <li class="nav-item rounded mx-1"
+                    style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px;">
+                    <a class="nav-link rounded"
+                        style="color:#015d65; cursor:pointer; border:1px solid #015d65 !important; padding:10px 20px; display:block; text-decoration:none;"
+                        data-bs-toggle="tab" type="button" href="#support">
+                        Support
+                    </a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="Configurations" role="tabpanel">
+                    <section id="dev_workflow" style="margin-top:20px;">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <ul class="nav nav-tabs" role="tablist"
+                                    style="padding-bottom:10px; background-color:transparent; display:block;">
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link active rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b1">
+                                            Operations Dashboard
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b2">
+                                            Website And Tracking
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b3">
+                                            Requests And Scheduling
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b4">
+                                            Field Operations
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b5">
+                                            Pricing And Invoicing
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b6">
+                                            Drone Maintenance
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b7">
+                                            Farmers And Fields
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b8">
+                                            Fleet And Service Setup
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b9">
+                                            Reports
+                                        </span>
+                                    </li>
+                                    <li class="nav-item rounded my-1"
+                                        style="cursor:pointer; text-decoration:none; background-color:#d4f2f5; font-weight:600; font-size:14px; width:100%;">
+                                        <span class="nav-link rounded"
+                                            style="color:#015d65; cursor:pointer; border:1px solid #015d65; padding:10px 20px; display:block; text-decoration:none;"
+                                            data-bs-toggle="tab" href="#ds_b10">
+                                            Built In Checks
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="tab-content" style="background-color:transparent; padding-bottom:30px;">
+                                    <div id="ds_b1" class="tab-pane active">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Operations Dashboard</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    One screen for how the business is running: what has been asked for, what is being flown, and what has been billed.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Counters for requests, jobs and invoices side by side.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Filter by farmer and by period, right down to a date range.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Recent activity lists you can click straight into.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Reading The Dashboard</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A walk through the dashboard. The period filter is changed from all time to this month and the counters move with it, the farmer filter narrows everything to one client, and the View All buttons open the full request, job and invoice lists behind the figures.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <video width="100%" controls style="display:block;">
+                                                                <source src="screens/Dashboard.mp4" type="video/mp4">
+                                                            </video>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Counters At A Glance</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The dashboard itself. Across the top sit the request counters (total, draft, pending approval, confirmed and cancelled), then the job counters from draft through to cancelled, then the money: total billed, draft invoices, posted and awaiting payment, and paid. Underneath, three panels list the most recent requests, jobs and invoices with the farmer, the service and a coloured stage label on each.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/d1.png" alt="Counters At A Glance" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b2" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Website And Tracking</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    What the farmer sees. Booking and progress tracking both happen on your own site, with no account and no phone call needed.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>A booking form for field, service, date and time slot.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>New farmers can register themselves and add a field.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Progress tracked with nothing but the request number.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Booking Page</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The public spraying page. A headline banner sits above four counters drawn from your own records: completed jobs, acres sprayed, drones available and pilots available. Below that the booking form asks for the farmer, the crop field, the service type, a preferred date and a time slot, with room for special instructions. The tracking panel sits beside it.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/14.png" alt="The Booking Page" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Filling In A Booking</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The same form completed. The farmer has been chosen, the field list has narrowed to that farmer's own fields showing the area, the service carries its price and basis, and the date, time slot and a note about wind conditions are filled in ready to submit.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/11.png" alt="Filling In A Booking" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Booking Confirmed</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The confirmation page. A summary repeats the request code, farmer, target field, service type and the preferred date and time, so the farmer has it all in one place. Two buttons follow: back to the home page, or straight through to tracking with the code already known.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/12.png" alt="Booking Confirmed" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Tracking A New Request</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The tracking page just after booking. Entering the request number brings back the record, marked Submitted on a five step bar, with the farmer, the field and its size on the left and the flight assignment on the right, still showing that no pilot or drone has been allocated yet.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/13.png" alt="Tracking A New Request" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Tracking A Finished Job</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The same page once the work is done. The bar has reached Completed, the pilot and drone are named, and an operation log gives the job reference, the area actually sprayed, the spray quantity, the operating window, the weather, temperature and wind speed, with the pre-spray and post-spray photographs underneath.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/1212.png" alt="Tracking A Finished Job" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b3" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Requests And Scheduling</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    How a booking becomes a scheduled flight: confirm it, assign a drone and a pilot, and let the job be created for you.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Bookings from the website arrive ready to review.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Assign the drone and pilot, then create the job in one click.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>A calendar shows the whole week's flying at a glance.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            From Request To Job</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A recording of the full handover. The incoming request is reviewed and confirmed, a drone and a pilot are assigned, and Create Spraying Job builds the job with the farmer, field, service and rate already carried across. The request moves on to Scheduled and links to the job it produced.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <video width="100%" controls style="display:block;">
+                                                                <source src="screens/reqvdo1.mp4" type="video/mp4">
+                                                            </video>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            A Booking To Review</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A request that came in from the website, sitting at Submitted. Farmer, field, crop and planned area are on the left, the request date, preferred date and time, priority and service on the right, with the pilot and drone assignment below and the farmer's note kept in its own tab. The history on the right records that it arrived from the site.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/15.png" alt="A Booking To Review" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Spraying Calendar</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The schedule as a month calendar, with each job shown at its time and colour coded. The panel on the right filters the view by drone, by pilot and by stage, and the same screen switches to day, week or year when a dispatcher needs a closer look.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/19.png" alt="The Spraying Calendar" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b4" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Field Operations</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    What the crew records on the day, and the document you can hand the farmer afterwards.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Start and finish stamped automatically, with flying hours.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Area, spray quantity, weather and photographs recorded.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>A printable service sheet with space for both signatures.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Running A Job</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A recording of a job being worked through. It moves from scheduled to in progress and on to completed, with the before and after pictures uploaded on the way, the actual area and spray quantity entered, and the start time, end time and flying hours filled in as each step is taken.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <video width="100%" controls style="display:block;">
+                                                                <source src="screens/job.mp4" type="video/mp4">
+                                                            </video>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Printing The Service Sheet</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A completed job with the print menu open on Spraying Service Report. Everything the document needs is already on the record: farmer and field, drone and pilot, the scheduled date, the area planned and sprayed, the weather readings, and the charges down to the total.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/21.png" alt="Printing The Service Sheet" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Printed Job Sheet</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Page one of the document. Farmer and land details sit beside the service configuration, then the flight assignment and the weather log, the operational remarks, and a charge breakdown running from the rate through extras, discount and tax to the total.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/r22.png" alt="The Printed Job Sheet" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Photos And Signatures</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Page two. The pre-spray and post-spray photographs are printed side by side above signature lines for the pilot and for the farmer, so the sheet works as an on-site acknowledgement.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/r23.png" alt="Photos And Signatures" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b5" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Pricing And Invoicing</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    The charge is worked out as the job is filled in, and the invoice is one button away once the work is done.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Charge follows the service basis and the area actually sprayed.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Extras, discount and tax shown separately on the job.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Invoice raised against the farmer's contact and linked back.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Ready To Invoice</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A completed job with Create Invoice waiting at the top left. The charge panel shows the rate, the tax, any extra charges and discount, the service amount and the total, with the area planned and actually sprayed above it, the photographs below and the whole history of changes on the right.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/16.png" alt="Ready To Invoice" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Job Linked To Its Invoice</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The same job after invoicing. An Invoice button has appeared at the top, so the finished job and the document raised from it stay connected in both directions.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/18.png" alt="Job Linked To Its Invoice" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Customer Invoice</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The invoice itself, made out to the farmer's contact and already paid. The line names the service and the job reference, and carries the sprayed area as the quantity with the job's rate and tax, so an accountant can see exactly what was billed and why.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/17.png" alt="The Customer Invoice" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b6" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Drone Maintenance</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    Servicing is recorded against the drone, and the drone takes itself off the roster while the work is going on.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Routine service, part work and repairs each logged with a cost.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>The drone is unavailable for jobs while a service is running.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Service dates on the drone update when the work is closed.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Logging A Service</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A recording of a maintenance record being handled. The drone, the type of service, the date, the next due date, the cost and the technician are entered, notes are added, and the record is started and then completed, moving the drone out of service and back again.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <video width="100%" controls style="display:block;">
+                                                                <source src="screens/maintenancelog.mp4" type="video/mp4">
+                                                            </video>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Drone After Servicing</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The drone record once the service is closed. It has returned to Available, the last and next maintenance dates have been filled in from the service, and counters at the top show how many jobs and how many maintenance records it now carries. The history lists every status change in order.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/20.png" alt="The Drone After Servicing" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b7" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Farmers And Fields</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    Your client list and their land. Each farmer carries their own fields, and each field carries the detail a pilot needs.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Farmers coded automatically and linked to an Odoo contact.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Fields recorded with area, crop, variety, stage and village.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Every field sits under the farmer who owns it.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Farmer List</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Farmers shown as cards, each with its own reference code, phone, email, village and town, and a badge counting how many fields that farmer has registered.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/8.png" alt="The Farmer List" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            One Farmer's Record</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A farmer opened up. Contact details on the left include the Odoo contact created alongside the record, address details on the right, and the tab below lists that farmer's fields with their code, name, area, unit and crop. A counter at the top jumps straight to them.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/9.png" alt="One Farmer's Record" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            All Fields In One List</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Every field across all farmers, with its code, name, owner, area and unit, crop, variety, growth stage and village. Useful when planning a route rather than working farmer by farmer.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/10.png" alt="All Fields In One List" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b8" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Fleet And Service Setup</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    The three lists everything else draws on: what you sell, what you fly it with, and who flies it.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Services priced per acre, per hectare or as a fixed job.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Drones with specifications, documents, hours and warranty.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Pilots with certification numbers and expiry dates.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Services And Pricing</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The service list under the Configuration menu, each entry showing its type, its price and whether that price is per acre, per hectare or fixed. The menu beside it leads to the drone fleet and the pilot registry.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/1.png" alt="Services And Pricing" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Drone Fleet</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Drones shown as cards with their code, model, registration number and tank capacity, and a status badge on each so you can see at a glance what is available before promising a date.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/22.png" alt="The Drone Fleet" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            A Drone Record</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            One drone opened. The stage bar runs from available through scheduled, in operation and maintenance to out of service. Specifications sit on the left, purchase and service dates on the right, and the first tab holds a description of what the next service should cover.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/2.png" alt="A Drone Record" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Flying Hours And Service Interval</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The flying statistics tab. Total flight hours and hours since the last service are counted from completed jobs, and beside them the service interval you set and the hours left before the next service falls due.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/3.png" alt="Flying Hours And Service Interval" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Warranty Details</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The warranty tab, recording who provides the cover, when it starts and ends, and what the cover actually includes, so a claim does not depend on someone remembering.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/4.png" alt="Warranty Details" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Documents And Permits</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The document tab. Registration certificate and insurance policy number with its expiry on the left, the flight permit number, its expiry and the permit document on the right, each with room to attach the file itself.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/5.png" alt="Documents And Permits" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Notes On The Drone</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            The notes tab, a free space for anything the fleet team needs to remember about this particular airframe, such as what it is normally used for.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/6.png" alt="Notes On The Drone" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Pilot Registry</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Pilots listed with mobile, email, certification number and expiry date. A certification badge shows whether the licence is valid, and a separate status badge shows whether the pilot is available, scheduled, on duty or away.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/7.png" alt="The Pilot Registry" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b9" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Reports</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    Four ready-made views over the same job data, so you can look at volume, fleet use, clients or money without building anything.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Jobs, drone use, farmer history and revenue, each in its own view.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Switch between graph and cross-table as the question changes.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Group and filter by farmer, drone, service or date.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Working The Reports</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A recording of the reporting menu. Each of the four views is opened in turn and reshaped on the spot: switching between bar, line and pie, flipping to a cross-table, changing the measure, and grouping the figures by drone, by farmer and by service to answer a different question each time.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <video width="100%" controls style="display:block;">
+                                                                <source src="screens/Spraying Job Report.mp4" type="video/mp4">
+                                                            </video>
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="ds_b10" class="tab-pane">
+                                        <div class="product-card shadow-lg p-3" style="border-radius:14px;">
+                                            <div class="card-body text-center">
+                                                <p class="card-title"
+                                                    style="color:#015d65; font-size:25px; font-weight:500;">Built In Checks</p>
+                                                <p class="card-text description mt-2"
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:justify;">
+                                                    The guardrails that stop a bad booking before it reaches the field. Each one names the problem rather than failing quietly.</p>
+                                                <div
+                                                    style="color:#5a5a5a; font-size:18px; letter-spacing:0.6px; text-align:start;">
+                                                    <b>Main Features:</b>
+                                                    <ul
+                                                        style="color:#5a5a5a; letter-spacing:0.6px; padding-left:15px;">
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Pilots on leave or with a lapsed licence are flagged on assignment.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>The same drone cannot be booked twice in a two hour window.</span>
+                                                    </li>
+                                                    <li style="display:block; border-radius:0.25rem; padding:3px;">
+                                                        <span class="fa fa-hand-o-right"
+                                                            style="color:#015d65; font-weight:600; font-size:14px; padding-right:10px"></span>
+                                                        <span>Every stage change is kept on the record.</span>
+                                                    </li>
+                                                    </ul>
+                                                </div>
+                                                <hr>
+                                                <section class="text-center" style="background-color:transparent;">
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Pilot Put On Leave</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A pilot whose stage bar has moved to Leave, with a Return from Leave button ready at the top left to bring them back to available in one click. Their certification details stay visible alongside.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/31.png" alt="Pilot Put On Leave" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Warned About A Pilot On Leave</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Choosing that pilot on a new job raises a message naming them and asking for availability to be confirmed before scheduling, so the clash is noticed while the job is still being filled in.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/32.png" alt="Warned About A Pilot On Leave" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Lapsed Licence Marked</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A pilot whose certification has run out. The record carries an Expired Licence ribbon, the certification status reads Expired, and a Set on Leave button is there if they need standing down.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/33.png" alt="Lapsed Licence Marked" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Warned About A Lapsed Licence</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Assigning that pilot to a job raises a certification warning giving their name and the exact expiry date, so whoever is scheduling can check before the drone leaves the yard.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/34.png" alt="Warned About A Lapsed Licence" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            The Full Job Trail</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            A completed job with its whole history on the right: created, scheduled, started, finished, with the start and end times, the flying hours and every figure that changed along the way, including who approved the larger sprayed area.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/35.png" alt="The Full Job Trail" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                    <div class="mt-4">
+                                                        <p
+                                                            style="font-size:22px; font-weight:600; color:#015d65; margin:auto; letter-spacing:.5px">
+                                                            Double Booking Refused</p>
+                                                        <p
+                                                            style="font-size:16px; color:#5a5a5a; margin:0 auto 14px auto; letter-spacing:.3px; line-height:1.6;">
+                                                            Putting the same drone on a second job inside the two hour window stops the save with a message naming the job it clashes with and the time that job is set for, leaving the choice of staying to fix it or discarding the changes.</p>
+                                                        <div
+                                                            style="border:1px solid #e6e6e6; border-radius:12px; overflow:hidden;">
+                                                            <img src="screens/36.png" alt="Double Booking Refused" width="100%"
+                                                                style="display:block;">
+                                                        </div>
+                                                    </div>
+                                                </section>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="Release" role="tabpanel">
+                    <section id="release" class="mt-2">
+                        <p style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px;">
+                            Everything we ship is listed here, newest first, so you can see what a version brings
+                            before you take it.
+                        </p>
+                        <div class="shadow-lg rounded bg-white" style="padding:20px; margin-bottom:15px">
+                            <h4
+                                style="font-size:16px; margin:0; color:#212121; text-decoration:none; font-weight:600; letter-spacing:1px; display:block">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>Version 1.0</span> | <span style="color:#015d65">Initial Release</span>
+                            </h4>
+                            <div style="font-size:16px; padding-left:32px; color:#555; margin:0; padding-top:15px">
+                                <div style="font-weight:normal">
+                                    <span class="fa fa-arrow-right"
+                                        style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                    <span style="vertical-align:middle; font-size:17px; font-weight: 600;">
+                                        Website booking and request tracking for farmers, with self registration and
+                                        the before and after photographs shown once a job is closed.</span>
+                                </div>
+                                <div style="font-weight:normal; padding-top:10px">
+                                    <span class="fa fa-arrow-right"
+                                        style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                    <span style="vertical-align:middle; font-size:17px; font-weight: 600;">
+                                        Farmer, field, drone, pilot and service records, clash-free scheduling with a
+                                        calendar, field operation logs, maintenance handling, automatic pricing and
+                                        invoicing, a printable job sheet, four analysis views and an operations
+                                        dashboard.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="faqs" role="tabpanel">
+                    <section id="faq">
+                        <p style="color: #5a5a5a; font-size: 17px; letter-spacing: 0.6px;">
+                            The questions we are asked most often before an install, answered against what the app
+                            actually does.
+                        </p>
+                        <ul class="list-unstyled">
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do farmers need an Odoo account to book?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">No. The booking page and the tracking page are both open. A farmer who is not on file yet can register and add their first field in the same step.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>How does a farmer check on their job?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">With the request number they were given on the confirmation page. It shows the stage, the assigned drone and pilot, and once the work is done the sprayed area, the weather and the photographs.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>What stops a drone or pilot being booked twice?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Any job inside a two hour window of an existing one is refused, naming the job it clashes with and the time that job is set for.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>How is the charge calculated?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">From the service's own price and basis: per acre, per hectare or a fixed job price. Area actually sprayed is used where the price is by area, and extras, discount and tax are added on top.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Can a pilot with an expired licence be assigned?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">You are warned with their name and the expiry date, and a lapsed certificate moves the pilot to inactive, which blocks the job from being confirmed.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Can we spray more than the registered field area?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Only with a manager's approval. Anyone else entering a larger area than the field is recorded at is stopped until a manager signs it off.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Does the job have to be finished before invoicing?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Yes. The invoice button only appears once the job is marked completed, and only one invoice can be raised per job.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Is this app compatible with Odoo Enterprise?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, our app works with Odoo Enterprise as well as Community.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>If I need customization in this app, how can I contact you?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Please contact us on odoo@devintellecs.com</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do I get free support?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, you will get free support for 90 days.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="shadow-lg rounded"
+                                style="padding:20px; margin-bottom:20px; font-size:20px; color:#015d65; display:block; border-radius:0.25rem">
+                                <span class="fa fa-hand-o-right"
+                                    style="color:#015d65; font-weight:600; font-size:18px; padding-right:10px"></span>
+                                <span>
+                                    <b>Do I get free updates?</b>
+                                </span>
+                                <br>
+                                <ul style="color:black; font-size:16px;">
+                                    <li>
+                                        <span class="pl-4">Yes, you will get free updates for lifetime.</span>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+
+                <div class="tab-pane fade" id="support" role="tabpanel">
+                    <section id="support_section" class="mt-4">
+                        <div class="text-center">
+                            <h3 class="mb-0" style="color: #015d65;">Support</h3>
+                            <img src="images/seprator.png" alt="seprator" width=150 />
+                        </div>
+                        <div class="product-card shadow-lg p-2" style="border-radius: 14px;">
+                            <div class="row">
+                                <div class="col-lg-2 col-sm-12 text-center">
+                                    <img src="images/tube.png" alt="support" height=100>
+                                </div>
+                                <div class="col-lg-10 col-sm-12 pt-3" style="font-size: 20px; font-weight: 400;">
+                                    DevIntelle will provide FREE 90 days support for any doubt, queries, and bug fixing
+                                    (excluding data recovery) or any type of issues related to this app. This is
+                                    applicable from the date of purchase.
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- whyus  -->
+        <section id="whyus" class="mt-5">
+            <div class="text-center">
+                <h3 class="mb-0" style="color: #015d65;">Why Us?</h3>
+                <img src="images/seprator.png" alt="seprator" width=120 />
+            </div>
+            <div class="shadow-lg p-3" style="border-radius: 14px;">
+                <div class="row mt-3">
+                    <div class="col-lg-4 col-md-12 col-sm-12 text-center my-auto">
+                        <img src="images/logo.png" alt="logo" style="width: 250px;">
+                    </div>
+                    <div class="col-lg-8 col-md-12 col-sm-12 mt-1"
+                        style="font-size: 20px; font-weight: 400; color: #364546; text-align: justify;">
+                        DevIntelle Consulting Services Pvt Ltd is an Odoo service provider India/USA based consulting
+                        company with <b>12+ years of experience</b>. We provide a wide range of services, including
+                        implementation, customization, migration, support, and training. Devintellecs experienced team
+                        of Odoo can help you get the most out of your Odoo ERP system and achieve your business goals.
+                    </div>
+                </div>
+                <div class="row mt-4 text-center">
+                    <div class="col-lg-6 col-12">
+                        <a href="https://apps.odoo.com/apps/modules/browse?author=DevIntelle%20Consulting%20Service%20Pvt.Ltd"
+                            style="text-decoration: none;">
+                            <span class="btn btn-primary px-5 py-3"
+                                style="border: 1px solid #015d65; font-size: 1.3rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65;"><i
+                                    class="fa fa-cube" style="padding-right: 9px;"></i>More Apps</span>
+                        </a>
+                    </div>
+                    <div class="col-lg-6 col-12 mt-lg-0 mt-3">
+                        <a href="mailto:odoo@devintellecs.com" style="text-decoration: none;">
+                            <span class="btn btn-primary py-3 px-5"
+                                style="border: 1px solid #015d65; font-size: 1.3rem; line-height: 1.5; border-radius: .25rem; background-color: #015d65;"><i
+                                    class="fa fa-desktop" style="padding-right: 9px;"></i>Ask for Demo</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- services  -->
+        <section id="services" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">Our Services</h3>
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="row mt-3">
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#0090e9; background-color:#d1edff; width:90%; margin:auto;">
+                        <span class="fa fa-cloud-upload" style="font-size:40px; color:#0090e9"></span> <br>
+                        <span> Odoo Implementation </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#6bcf00; background-color:#ecfcda; width:90%; margin:auto;">
+                        <span class="fa fa-gear" style="font-size:40px; color:#6bcf00"></span> <br>
+                        <span> Odoo Customization </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#e90065; background-color:#ffcde3; width:90%; margin:auto;">
+                        <span class="fa fa-link" style="font-size:40px; color:#e90065"></span> <br>
+                        <span> Odoo Integration </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#c3c903; background-color:#feffdd; width:90%; margin:auto;">
+                        <span class="fa fa-rocket" style="font-size:40px; color:#c3c903"></span> <br>
+                        <span> Odoo Migration </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#e96100; background-color:#f9ddc9; width:90%; margin:auto;">
+                        <span class="fa fa-desktop" style="font-size:40px; color:#e96100"></span> <br>
+                        <span> Odoo Training </span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-sm-12 text-center">
+                    <div class="shadow-lg rounded p-4 mb-2"
+                        style="font-size:25px; font-weight:bold; color:#03b19f; background-color:#cafffa; width:90%; margin:auto;">
+                        <span class="fa fa-comments" style="font-size:40px; color:#03b19f"></span> <br>
+                        <span> Odoo Support </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- footer  -->
+        <section id="footer" class="mt-5">
+            <div class="text-center mt-4">
+                <h3 class="mb-0" style="color: #015d65;">Connect Us</h3>
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="text-center row">
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 mb-2"
+                        style="border: 1px solid #4FCE5D; color: #ffffff; text-decoration: none; font-size: 20px; font-weight: bold; display: block; background-color: #4FCE5D; border-radius: 0.25rem;"
+                        href="https://web.whatsapp.com/send?phone=+918780543446&amp;text=Hi" target="_blank"><span
+                            class="fa fa-whatsapp" style="font-size: 30px; color: #ffffff;"></span><span
+                            class="align-middle px-2">+91 87805 43446</span></a>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 mb-2"
+                        style="border: 1px solid #4ca9e3; color: #ffffff; text-decoration: none; font-size: 20px; font-weight: bold; display: block; background-color: #4ca9e3; border-radius: 0.25rem;"
+                        href="skype:devintelle?chat" target="_blank"><span class="fa fa-skype"
+                            style="font-size: 30px; color: #ffffff;"></span><span
+                            class="align-middle px-2">@devintelle</span></a>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-12 col-12">
+                    <a class="shadow-lg rounded py-3 px-4 mb-2"
+                        style="border: 1px solid #ce493b; color: #ffffff; text-decoration: none; font-size: 20px; font-weight: bold; display: block; background-color: #ce493b; border-radius: 0.25rem;"
+                        href="mailto:odoo@devintellecs.com" target="_blank"><span class="fa fa-envelope"
+                            style="font-size: 30px; color: #ffffff;"></span><span
+                            class="align-middle px-2">odoo@devintellecs.com</span></a>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <img src="images/seprator.png" alt="seprator" width=170 />
+            </div>
+            <div class="row mt-4 mb-4">
+                <div class="col-12 text-center">
+                    <img src="images/logo.png" alt="Devintelle Consulting Services" height="100">
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col text-center mt-3">
+                    <a class="mx-2" href="https://www.instagram.com/devintelle_odoo/" target="_blank"><img src="images/instagram.png" alt="instagram" height="45"></a>
+                    <a class="mx-2" href="https://www.facebook.com/Odoodevintellecs/" target="_blank"><img src="images/fb.png" alt="facebook" height="45"></a>
+                    <a class="mx-2" href="https://www.youtube.com/channel/UCrmu-T0c8rhMXGuB44bH7gA" target="_blank"><img src="images/youtube.png" alt="youtube" height="45"></a>
+                    <a class="mx-2" href="https://twitter.com/devintelle" target="_blank"><img src="images/twitter.png" alt="twitter" height="45"></a>
+                    <a class="mx-2" href="https://www.linkedin.com/in/devintelle-odoo-service-provide-34785b144/" target="_blank"><img src="images/in.png" alt="linkedin" height="45"></a>
+                    <a class="mx-2" href="https://in.pinterest.com/devintellecs_odoo_expert/" target="_blank"><img src="images/pinterest.png" alt="pinterest" height="45"></a>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>

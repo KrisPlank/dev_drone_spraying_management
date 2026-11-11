@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <record id="view_followers_tree_inherit" model="ir.ui.view">
+        <field name="name">mail.followers.list.inherit</field>
+        <field name="model">mail.followers</field>
+        <field name="inherit_id" ref="mail.view_followers_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='res_model']" position="after">
+                <field name="res_model_name"/>
+            </xpath>
+            <xpath expr="//field[@name='res_model']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mail_subscription_form_inherit" model="ir.ui.view">
+        <field name="name">mail.followers.form.inherit</field>
+        <field name="model">mail.followers</field>
+        <field name="inherit_id" ref="mail.view_mail_subscription_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='res_model']" position="after">
+                <field name="res_model_name" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='res_model']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="dev_drone_spraying_management.DroneSprayingDashboard" xml:space="preserve">
+        <div class="o_drone_dashboard p-4" style="background-color: #f8f9fa; height: 100%; overflow-y: auto;">
+            <!-- Header Section with Title and Dynamic Filters -->
+            <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 12px; background: linear-gradient(135deg, #1b4332, #2d6a4f); color: white;">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+                        <h2 class="fw-bold text-white mb-1"><i class="fa fa-tachometer me-2"/>Spraying Operations Control Center</h2>
+                        <p class="mb-0 text-white opacity-75">Real-time scheduling buffer, booking pipelines, and financial status tracking</p>
+                    </div>
+                    <div class="col-lg-6 col-md-12">
+                        <div class="row g-2 align-items-end justify-content-lg-end">
+                            <!-- Client Filter -->
+                            <div class="col-sm-4 text-start">
+                                <label class="small fw-semibold mb-1 text-white">Client / Farmer</label>
+                                <select class="form-select form-select-sm border-0 bg-white text-dark" 
+                                        t-on-change="(e) => this.onChangeFilter('farmer_id', e.target.value)">
+                                    <option value="all" t-att-selected="state.filters.farmer_id === 'all'">All Clients</option>
+                                    <t t-foreach="state.stats.farmers || []" t-as="farmer" t-key="farmer.id">
+                                        <option t-att-value="farmer.id" t-att-selected="state.filters.farmer_id == farmer.id">
+                                            <t t-out="farmer.name"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <!-- Date Preset -->
+                            <div class="col-sm-4 text-start">
+                                <label class="small fw-semibold mb-1 text-white">Time Frame</label>
+                                <select class="form-select form-select-sm border-0 bg-white text-dark" 
+                                        t-on-change="(e) => this.onChangeFilter('date_preset', e.target.value)">
+                                    <option value="all_time" t-att-selected="state.filters.date_preset === 'all_time'">All Time</option>
+                                    <option value="today" t-att-selected="state.filters.date_preset === 'today'">Today</option>
+                                    <option value="this_week" t-att-selected="state.filters.date_preset === 'this_week'">This Week</option>
+                                    <option value="this_month" t-att-selected="state.filters.date_preset === 'this_month'">This Month</option>
+                                    <option value="custom" t-att-selected="state.filters.date_preset === 'custom'">Custom Range</option>
+                                </select>
+                            </div>
+                            <!-- Reset / Refresh Button -->
+                            <div class="col-sm-4 d-flex gap-2">
+                                <button class="btn btn-sm btn-light w-100 fw-bold text-success shadow-sm" t-on-click="() => this.onResetFilters()">
+                                    <i class="fa fa-refresh me-1"/>Reset
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Custom Date Range Inputs -->
+                        <div class="row g-2 mt-2 align-items-center justify-content-lg-end" t-if="state.filters.date_preset === 'custom'">
+                            <div class="col-sm-4 text-start">
+                                <label class="small fw-semibold mb-1 text-white">Start Date</label>
+                                <input type="date" class="form-control form-control-sm border-0 bg-white text-dark" 
+                                       t-att-value="state.filters.date_start"
+                                       t-on-change="(e) => this.onChangeFilter('date_start', e.target.value)"/>
+                            </div>
+                            <div class="col-sm-4 text-start">
+                                <label class="small fw-semibold mb-1 text-white">End Date</label>
+                                <input type="date" class="form-control form-control-sm border-0 bg-white text-dark" 
+                                       t-att-value="state.filters.date_end"
+                                       t-on-change="(e) => this.onChangeFilter('date_end', e.target.value)"/>
+                            </div>
+                            <div class="col-sm-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: SERVICE REQUEST TRACKING -->
+            <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold text-dark mb-0"><i class="fa fa-envelope text-success me-2"/>Service Requests Pipeline</h4>
+                    <button class="btn btn-sm btn-outline-success rounded-pill px-3 fw-bold" t-on-click="() => this.viewList('drone.spraying.request')">
+                        View All Requests
+                    </button>
+                </div>
+                <div class="row g-3">
+                    <!-- Total -->
+                    <div class="col-md-2-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #6c757d;" t-on-click="() => this.viewList('drone.spraying.request')">
+                            <span class="text-uppercase text-muted small fw-semibold">Total Requests</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-dark mb-0"><t t-out="state.stats.request_stats.total || 0"/></h3>
+                                <i class="fa fa-list-alt fa-2x text-muted opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Draft -->
+                    <div class="col-md-2-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #17a2b8;" t-on-click="() => this.viewList('drone.spraying.request', [['state', '=', 'draft']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Draft</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-info mb-0"><t t-out="state.stats.request_stats.draft || 0"/></h3>
+                                <i class="fa fa-pencil-square-o fa-2x text-info opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Submitted (Pending) -->
+                    <div class="col-md-2-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #ffc107;" t-on-click="() => this.viewList('drone.spraying.request', [['state', '=', 'submitted']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Pending Approval</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-warning mb-0"><t t-out="state.stats.request_stats.submitted || 0"/></h3>
+                                <i class="fa fa-clock-o fa-2x text-warning opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Confirmed -->
+                    <div class="col-md-2-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #28a745;" t-on-click="() => this.viewList('drone.spraying.request', [['state', '=', 'confirmed']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Confirmed</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-success mb-0"><t t-out="state.stats.request_stats.confirmed || 0"/></h3>
+                                <i class="fa fa-check-circle fa-2x text-success opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cancelled -->
+                    <div class="col-md-2-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #dc3545;" t-on-click="() => this.viewList('drone.spraying.request', [['state', '=', 'cancelled']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Cancelled</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-danger mb-0"><t t-out="state.stats.request_stats.cancelled || 0"/></h3>
+                                <i class="fa fa-times-circle fa-2x text-danger opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: JOB ORDER TRACKING -->
+            <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold text-dark mb-0"><i class="fa fa-play-circle text-primary me-2"/>Spraying Jobs Execution</h4>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold" t-on-click="() => this.viewList('drone.spraying.job')">
+                        View All Jobs
+                    </button>
+                </div>
+                <div class="row g-3">
+                    <!-- Total -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #6c757d;" t-on-click="() => this.viewList('drone.spraying.job')">
+                            <span class="text-uppercase text-muted small fw-semibold">Total Jobs</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-dark mb-0"><t t-out="state.stats.job_stats.total || 0"/></h3>
+                                <i class="fa fa-clipboard fa-2x text-muted opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Draft -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #6c757d;" t-on-click="() => this.viewList('drone.spraying.job', [['state', '=', 'draft']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Draft</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-secondary mb-0"><t t-out="state.stats.job_stats.draft || 0"/></h3>
+                                <i class="fa fa-pencil fa-2x text-secondary opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Scheduled -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #ffc107;" t-on-click="() => this.viewList('drone.spraying.job', [['state', '=', 'scheduled']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Scheduled</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-warning mb-0"><t t-out="state.stats.job_stats.scheduled || 0"/></h3>
+                                <i class="fa fa-calendar-check-o fa-2x text-warning opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- In Progress -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #007bff;" t-on-click="() => this.viewList('drone.spraying.job', [['state', '=', 'in_progress']])">
+                            <span class="text-uppercase text-muted small fw-semibold">In Progress</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-primary mb-0"><t t-out="state.stats.job_stats.in_progress || 0"/></h3>
+                                <i class="fa fa-spinner fa-spin fa-2x text-primary opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Completed -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #28a745;" t-on-click="() => this.viewList('drone.spraying.job', [['state', '=', 'completed']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Completed</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-success mb-0"><t t-out="state.stats.job_stats.completed || 0"/></h3>
+                                <i class="fa fa-check-square-o fa-2x text-success opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Cancelled -->
+                    <div class="col-lg-2 col-md-4 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #dc3545;" t-on-click="() => this.viewList('drone.spraying.job', [['state', '=', 'cancelled']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Cancelled</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-danger mb-0"><t t-out="state.stats.job_stats.cancelled || 0"/></h3>
+                                <i class="fa fa-ban fa-2x text-danger opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: INVOICE TRACKING -->
+            <div class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold text-dark mb-0"><i class="fa fa-file-text-o text-warning me-2"/>Financial Invoice Tracking</h4>
+                    <button class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-bold" t-on-click="() => this.viewList('account.move', [['move_type', '=', 'out_invoice'], ['id', 'in', state.stats.invoice_ids]])">
+                        View All Invoices
+                    </button>
+                </div>
+                <div class="row g-3">
+                    <!-- Total Invoiced Value -->
+                    <div class="col-md-4 col-sm-12">
+                        <div class="card border-0 shadow-sm p-3 bg-gradient text-white h-100" style="border-radius: 10px; background: linear-gradient(135deg, #f39c12, #d35400);">
+                            <span class="text-uppercase small fw-semibold text-white-50">Total Revenue (Posted Invoices)</span>
+                            <div class="d-flex justify-content-between align-items-end mt-3">
+                                <h2 class="fw-bold mb-0">
+                                    <t t-out="(state.stats.invoice_stats.total_amount || 0).toLocaleString(undefined, {style: 'currency', currency: 'INR'})"/>
+                                </h2>
+                                <i class="fa fa-money fa-2x opacity-50"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Draft -->
+                    <div class="col-md-2 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #6c757d;" t-on-click="() => this.viewList('account.move', [['move_type', '=', 'out_invoice'], ['id', 'in', state.stats.invoice_ids], ['state', '=', 'draft']])">
+                            <span class="text-uppercase text-muted small fw-semibold">Draft Invoice</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-secondary mb-0"><t t-out="state.stats.invoice_stats.draft || 0"/></h3>
+                                <i class="fa fa-folder-open-o fa-2x text-secondary opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Posted/Open (Awaiting Payment) -->
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #007bff;" t-on-click="() => this.viewList('account.move', [['move_type', '=', 'out_invoice'], ['id', 'in', state.stats.invoice_ids], ['state', '=', 'posted'], ['payment_state', 'not in', ['paid', 'in_payment']]])">
+                            <span class="text-uppercase text-muted small fw-semibold">Posted (Awaiting Payment)</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-primary mb-0"><t t-out="(state.stats.invoice_stats.posted || 0) - (state.stats.invoice_stats.paid || 0)"/></h3>
+                                <i class="fa fa-external-link fa-2x text-primary opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Paid -->
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card border-0 shadow-sm p-3 bg-white h-100" style="border-radius: 10px; cursor: pointer; border-left: 4px solid #28a745;" t-on-click="() => this.viewList('account.move', [['move_type', '=', 'out_invoice'], ['id', 'in', state.stats.invoice_ids], ['payment_state', 'in', ['paid', 'in_payment']]])">
+                            <span class="text-uppercase text-muted small fw-semibold">Paid Invoices</span>
+                            <div class="d-flex justify-content-between align-items-end mt-2">
+                                <h3 class="fw-bold text-success mb-0"><t t-out="state.stats.invoice_stats.paid || 0"/></h3>
+                                <i class="fa fa-check-circle-o fa-2x text-success opacity-25"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECENT TRANSACTIONS & OPERATION TABLES -->
+            <div class="row g-4">
+                <!-- Recent Service Requests -->
+                <div class="col-xl-4 col-md-12">
+                    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
+                        <h5 class="fw-bold mb-3 text-dark"><i class="fa fa-envelope-o text-success me-2"/>Recent Service Requests</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Farmer</th>
+                                        <th>State</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="state.stats.recent_requests &amp;&amp; state.stats.recent_requests.length > 0">
+                                        <tr t-foreach="state.stats.recent_requests" t-as="req" t-key="req.id" 
+                                            t-on-click="() => this.viewRecord('drone.spraying.request', req.id)" style="cursor: pointer;">
+                                            <td><span class="fw-bold text-success"><t t-out="req.name"/></span></td>
+                                            <td>
+                                                <div class="fw-semibold text-dark"><t t-out="req.farmer"/></div>
+                                                <div class="text-muted small"><t t-out="req.service"/></div>
+                                            </td>
+                                            <td>
+                                                <span class="badge" 
+                                                      t-att-class="req.state === 'confirmed' ? 'text-bg-success' : (req.state === 'submitted' ? 'text-bg-warning' : (req.state === 'cancelled' ? 'text-bg-danger' : 'text-bg-secondary'))">
+                                                    <t t-out="this.getRequestStateLabel(req.state)"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">No recent service requests found.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Spraying Jobs -->
+                <div class="col-xl-4 col-md-12">
+                    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
+                        <h5 class="fw-bold mb-3 text-dark"><i class="fa fa-tasks text-primary me-2"/>Recent Spraying Jobs</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Details</th>
+                                        <th>State</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="state.stats.recent_jobs &amp;&amp; state.stats.recent_jobs.length > 0">
+                                        <tr t-foreach="state.stats.recent_jobs" t-as="job" t-key="job.id"
+                                            t-on-click="() => this.viewRecord('drone.spraying.job', job.id)" style="cursor: pointer;">
+                                            <td><span class="fw-bold text-primary"><t t-out="job.name"/></span></td>
+                                            <td>
+                                                <div class="fw-semibold text-dark"><t t-out="job.farmer"/></div>
+                                                <div class="text-muted small"><t t-out="job.date"/></div>
+                                            </td>
+                                            <td>
+                                                <span class="badge" 
+                                                      t-att-class="job.state === 'completed' ? 'text-bg-success' : (job.state === 'in_progress' ? 'text-bg-primary' : (job.state === 'scheduled' ? 'text-bg-warning' : 'text-bg-secondary'))">
+                                                    <t t-out="this.getJobStateLabel(job.state)"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">No recent jobs found.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Invoices -->
+                <div class="col-xl-4 col-md-12">
+                    <div class="card border-0 shadow-sm p-4 h-100" style="border-radius: 12px;">
+                        <h5 class="fw-bold mb-3 text-dark"><i class="fa fa-file-text-o text-warning me-2"/>Recent Invoices</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Invoice</th>
+                                        <th>Details</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-if="state.stats.recent_invoices &amp;&amp; state.stats.recent_invoices.length > 0">
+                                        <tr t-foreach="state.stats.recent_invoices" t-as="inv" t-key="inv.id"
+                                            t-on-click="() => this.viewRecord('account.move', inv.id)" style="cursor: pointer;">
+                                            <td><span class="fw-bold text-warning"><t t-out="inv.name"/></span></td>
+                                            <td>
+                                                <div class="fw-semibold text-dark"><t t-out="inv.partner"/></div>
+                                                <div class="fw-bold text-dark"><t t-out="(inv.amount || 0).toLocaleString(undefined, {style: 'currency', currency: 'INR'})"/></div>
+                                            </td>
+                                            <td>
+                                                <span t-att-class="inv.payment_state === 'paid' ? 'badge text-bg-success' : (inv.payment_state === 'in_payment' ? 'badge text-bg-success' : (inv.state === 'posted' ? 'badge text-bg-primary' : (inv.state === 'cancel' ? 'badge text-bg-danger' : 'badge text-bg-secondary')))"
+                                                      t-out="this.getInvoiceStateLabel(inv)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted py-4">No recent invoices found.</td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

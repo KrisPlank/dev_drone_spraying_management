@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_drone_spraying_root" name="Drone Spraying" web_icon="dev_drone_spraying_management,static/description/icon.png" sequence="10"/>
+
+    <!-- Submenus -->
+    <menuitem id="menu_drone_dashboard" name="Dashboard" parent="menu_drone_spraying_root" action="action_drone_dashboard" sequence="1"/>
+    
+    <menuitem id="menu_drone_farmer" name="Farmers" parent="menu_drone_spraying_root" action="action_drone_farmer" sequence="10"/>
+    <menuitem id="menu_drone_field" name="Fields" parent="menu_drone_spraying_root" action="action_drone_field" sequence="20"/>
+    
+    <menuitem id="menu_drone_spraying_request" name="Service Requests" parent="menu_drone_spraying_root" action="action_drone_spraying_request" sequence="30"/>
+    <menuitem id="menu_drone_spraying_job" name="Spraying Jobs" parent="menu_drone_spraying_root" action="action_drone_spraying_job" sequence="40"/>
+    
+    <menuitem id="menu_drone_schedule" name="Schedule" parent="menu_drone_spraying_root" action="action_drone_spraying_job_schedule" sequence="50"/>
+
+    <!-- <menuitem id="menu_drone_spraying_drone" name="Drones" parent="menu_drone_spraying_root" action="action_drone_spraying_drone" sequence="60"/> -->
+    <!-- <menuitem id="menu_drone_spraying_pilot" name="Pilots" parent="menu_drone_spraying_root" action="action_drone_spraying_pilot" sequence="70"/> -->
+    
+    <menuitem id="menu_drone_maintenance" name="Maintenance" parent="menu_drone_spraying_root" action="action_drone_spraying_maintenance" sequence="80"/>
+    <!-- <menuitem id="menu_drone_services" name="Services" parent="menu_drone_spraying_root" action="action_drone_spraying_service" sequence="90"/> -->
+
+    <!-- Reports Parent and Submenus -->
+    <menuitem id="menu_drone_reports_parent" name="Reports" parent="menu_drone_spraying_root" sequence="100"/>
+    <menuitem id="menu_report_spraying_job" name="Spraying Job Report" parent="menu_drone_reports_parent" action="action_report_spraying_job" sequence="10"/>
+    <menuitem id="menu_report_drone_utilization" name="Drone Utilization" parent="menu_drone_reports_parent" action="action_report_drone_utilization" sequence="20"/>
+    <menuitem id="menu_report_farmer_history" name="Farmer Service History" parent="menu_drone_reports_parent" action="action_report_farmer_history" sequence="30"/>
+    <menuitem id="menu_report_revenue" name="Revenue Report" parent="menu_drone_reports_parent" action="action_report_revenue" sequence="40"/>
+
+    <!-- Configuration Parent and Submenus -->
+    <menuitem id="menu_drone_config_parent" name="Configuration" parent="menu_drone_spraying_root" sequence="110"/>
+    <menuitem id="menu_config_services" name="Services Setup" parent="menu_drone_config_parent" action="action_drone_spraying_service" sequence="10"/>
+    <menuitem id="menu_config_drones" name="Drones Fleet" parent="menu_drone_config_parent" action="action_drone_spraying_drone" sequence="20"/>
+    <menuitem id="menu_config_pilots" name="Pilots Registry" parent="menu_drone_config_parent" action="action_drone_spraying_pilot" sequence="30"/>
+</odoo>

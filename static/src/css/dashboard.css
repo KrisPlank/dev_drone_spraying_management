@@ -1,0 +1,122 @@
+/* Custom Premium Aesthetics for Drone Spraying Dashboard */
+
+.o_drone_dashboard {
+    background: #f8f9fa;
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+    height: 100%;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Gradients */
+.bg-gradient-blue {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.bg-gradient-orange {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff5252 100%);
+}
+
+.bg-gradient-purple {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+}
+
+.bg-gradient-green {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+/* Sub cards styling */
+.stat-card-sub {
+    border-radius: 12px;
+    background: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.stat-card-sub:hover {
+    transform: scale(1.02);
+}
+
+.border-start-3 {
+    border-left-width: 4px !important;
+}
+
+.bg-light-success {
+    background-color: #e8f5e9 !important;
+}
+
+.bg-light-danger {
+    background-color: #ffebee !important;
+}
+
+.bg-light-primary {
+    background-color: #e3f2fd !important;
+}
+
+.bg-light-warning {
+    background-color: #fffde7 !important;
+}
+
+/* Icon backgrounds */
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bg-white-20 {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Table customizations */
+.clickable-row:hover {
+    background-color: rgba(45, 106, 79, 0.05) !important;
+}
+
+.table th {
+    font-weight: 600;
+    color: #495057;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.progress {
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 8px;
+    transition: width 0.6s ease;
+}
+
+@media (min-width: 768px) {
+    .col-md-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+}

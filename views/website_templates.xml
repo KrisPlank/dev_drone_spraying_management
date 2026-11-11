@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- Agricultural Website Home Page Template -->
+    <template id="drone_portal_homepage" name="Drone Spraying Portal Homepage">
+        <t t-call="website.layout">
+            <!-- Inject dynamic styling -->
+            <div class="drone-portal-body py-5">
+                <div class="container">
+                    
+                    <!-- Banner Alerts -->
+                    <t t-if="error_msg">
+                        <div class="alert alert-danger alert-dismissible fade show rounded-pill px-4 mb-4" role="alert">
+                            <i class="fa fa-exclamation-triangle me-2"/> <t t-out="error_msg"/>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </t>
+                    <t t-if="success_msg">
+                        <div class="alert alert-success alert-dismissible fade show rounded-pill px-4 mb-4" role="alert">
+                            <i class="fa fa-check-circle me-2"/> <t t-out="success_msg"/>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    </t>
+
+                    <!-- Hero Section with CSS Flying Drones -->
+                    <div class="hero-section glass-panel mb-5 text-center overflow-hidden position-relative p-5">
+                        
+                        <!-- Animated Flying Drones in Background -->
+                        <div class="flying-drones-container">
+                            <!-- Drone 1 -->
+                            <div class="flying-drone drone-1">
+                                <svg width="80" height="60" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 40H80M50 20V60" stroke="#aacc00" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="50" cy="40" r="10" fill="#2d6a4f" stroke="#aacc00" stroke-width="3"/>
+                                    <!-- Rotors -->
+                                    <ellipse cx="20" cy="40" rx="15" ry="4" fill="none" stroke="#ffffff" stroke-width="2" class="rotor-anim"/>
+                                    <ellipse cx="80" cy="40" rx="15" ry="4" fill="none" stroke="#ffffff" stroke-width="2" class="rotor-anim"/>
+                                    <ellipse cx="50" cy="20" rx="15" ry="4" fill="none" stroke="#ffffff" stroke-width="2" class="rotor-anim"/>
+                                    <!-- Spray mist -->
+                                    <path d="M45 55 L35 75 M55 55 L65 75" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity="0.6" class="spray-mist"/>
+                                </svg>
+                            </div>
+                            
+                            <!-- Drone 2 -->
+                            <div class="flying-drone drone-2">
+                                <svg width="60" height="45" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 40H80M50 20V60" stroke="#38b000" stroke-width="4" stroke-linecap="round"/>
+                                    <circle cx="50" cy="40" r="10" fill="#1b4332" stroke="#38b000" stroke-width="3"/>
+                                    <ellipse cx="20" cy="40" rx="15" ry="4" fill="none" stroke="#ffffff" stroke-width="2" class="rotor-anim"/>
+                                    <ellipse cx="80" cy="40" rx="15" ry="4" fill="none" stroke="#ffffff" stroke-width="2" class="rotor-anim"/>
+                                    <path d="M50 50 L50 70" stroke="#e0f2fe" stroke-width="3" opacity="0.5" class="spray-mist"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <h1 class="display-4 fw-bold text-gradient-green mb-3">Precision Agricultural Drone Spraying</h1>
+                        <p class="lead text-white-80 max-width-700 mx-auto mb-4">
+                            Optimize crop health, save water, and maximize crop yields with our DGCA certified drone fleet and experienced operators.
+                        </p>
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#booking-section" class="btn btn-glow-green btn-lg px-4 rounded-pill">Book Service Now</a>
+                            <a href="#tracking-section" class="btn btn-outline-light btn-lg px-4 rounded-pill">Track Request</a>
+                        </div>
+                    </div>
+
+                    <!-- Metrics / Stats Section -->
+                    <div class="row mb-5 text-center">
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card metric-card border-0 shadow-sm p-4">
+                                <h2 class="fw-bold text-success mb-1" t-out="jobs_count or 150">150</h2>
+                                <span class="text-muted small text-uppercase fw-semibold">Completed Jobs</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card metric-card border-0 shadow-sm p-4">
+                                <h2 class="fw-bold text-success mb-1"><t t-out="int(acres_count) or 845"/>+</h2>
+                                <span class="text-muted small text-uppercase fw-semibold">Acres Sprayed</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card metric-card border-0 shadow-sm p-4">
+                                <h2 class="fw-bold text-success mb-1" t-out="drones_count or 8">8</h2>
+                                <span class="text-muted small text-uppercase fw-semibold">Active Fleet Drones</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="card metric-card border-0 shadow-sm p-4">
+                                <h2 class="fw-bold text-success mb-1" t-out="pilots_count or 6">6</h2>
+                                <span class="text-muted small text-uppercase fw-semibold">Certified Pilots</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Booking Form Section -->
+                        <div id="booking-section" class="col-md-7 mb-4">
+                            <div class="card border-0 shadow-sm p-4 h-100">
+                                <h3 class="fw-bold text-success mb-2"><i class="fa fa-paper-plane me-2"/>Request Spraying Service</h3>
+                                <p class="text-muted small mb-4">Fill out the field and service parameters. Our operations officer will schedule and dispatch the drone team.</p>
+                                
+                                <form action="/drone_spraying/book/submit" method="post" class="needs-validation">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    
+                                    <div class="row mb-3">
+                                        <!-- Farmer selection -->
+                                        <div class="col-sm-6 mb-3 mb-sm-0">
+                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                                <label class="form-label fw-semibold text-dark mb-0">Select Farmer Profile</label>
+                                                <a href="#" class="text-success fw-bold small text-decoration-none" data-bs-toggle="modal" data-bs-target="#registerFarmerModal">+ Register Profile</a>
+                                            </div>
+                                            <select class="form-select" name="farmer_id" id="farmer-select" required="required">
+                                                <option value="" disabled="disabled" t-att-selected="not selected_farmer_id">-- Choose Farmer --</option>
+                                                <t t-foreach="farmers" t-as="farmer">
+                                                    <option t-att-value="farmer.id" t-att-selected="farmer.id == selected_farmer_id"><t t-out="farmer.name"/> (<t t-out="farmer.code"/>)</option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        
+                                        <!-- Field selection (populated dynamically via JS) -->
+                                        <div class="col-sm-6">
+                                            <label class="form-label fw-semibold text-dark">Select Crop Field</label>
+                                            <select class="form-select" name="field_id" id="field-select" required="required" t-att-disabled="not selected_farmer_id">
+                                                <t t-if="not selected_farmer_id">
+                                                    <option value="" selected="selected">-- Select Farmer First --</option>
+                                                </t>
+                                                <t t-else="">
+                                                    <option value="" disabled="disabled" t-att-selected="not selected_field_id">-- Select Field --</option>
+                                                    <t t-foreach="preselected_fields" t-as="field">
+                                                        <option t-att-value="field.id" t-att-selected="field.id == selected_field_id">
+                                                            <t t-out="field.name"/> (<t t-out="field.area"/> Acres - Crop: <t t-out="field.crop"/>)
+                                                        </option>
+                                                    </t>
+                                                </t>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <!-- Service Selection -->
+                                        <div class="col-sm-6 mb-3 mb-sm-0">
+                                            <label class="form-label fw-semibold text-dark">Spraying Service Type</label>
+                                            <select class="form-select" name="service_id" required="required">
+                                                <option value="" disabled="disabled" selected="selected">-- Select Service --</option>
+                                                <t t-foreach="services" t-as="service">
+                                                    <option t-att-value="service.id">
+                                                        <t t-out="service.name"/> - ₹<t t-out="service.price"/>/<span t-field="service.price_unit"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        
+                                        <!-- Preferred Date -->
+                                        <div class="col-sm-6">
+                                            <label class="form-label fw-semibold text-dark">Preferred Date</label>
+                                            <input type="date" class="form-control" name="preferred_date" required="required" t-att-min="datetime.date.today().strftime('%Y-%m-%d')"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <!-- Preferred Time -->
+                                        <div class="col-sm-6">
+                                            <label class="form-label fw-semibold text-dark">Preferred Time Slot</label>
+                                            <select class="form-select" name="preferred_time">
+                                                <option value="morning">Morning (06:00 AM - 11:00 AM)</option>
+                                                <option value="afternoon">Afternoon (11:00 AM - 03:00 PM)</option>
+                                                <option value="evening">Evening (03:00 PM - 07:00 PM)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Notes -->
+                                    <div class="mb-4">
+                                        <label class="form-label fw-semibold text-dark">Special Instructions / Crop Symptoms</label>
+                                        <textarea class="form-control" name="notes" rows="3" placeholder="Specify chemical brand if any, obstacles like high voltage wires, or active wind conditions..."></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success w-100 btn-lg rounded-pill shadow-sm">Submit Booking Request</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Tracking Portal Section -->
+                        <div id="tracking-section" class="col-md-5 mb-4">
+                            <div class="card border-0 shadow-sm p-4 bg-gradient-dark text-white h-100">
+                                <h3 class="fw-bold text-white mb-2"><i class="fa fa-qrcode me-2"/>Track Spraying Job</h3>
+                                <p class="text-white-50 small mb-4">Enter your DSR Service Request number to view dispatch status, scheduled date/time, pilot contact details, and completion images.</p>
+                                
+                                <form action="/drone_spraying/track" method="get" class="d-flex flex-column gap-3">
+                                    <div class="mb-2">
+                                        <label class="form-label text-white-80 small fw-bold">Request Number</label>
+                                        <input type="text" name="req_no" class="form-control bg-dark border-secondary text-white text-center font-monospace" placeholder="DSR/2026/00001" required="required"/>
+                                    </div>
+                                    <button type="submit" class="btn btn-glow-green btn-lg w-100 rounded-pill">Track Status</button>
+                                </form>
+
+                                <div class="mt-4 pt-4 border-top border-secondary text-center text-white-50 small">
+                                    <i class="fa fa-shield me-2"/> DGCA Certified Flight Logs &amp; Secure Cloud Storage.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <!-- Dynamic AJAX fields loading script -->
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                    var farmerSelect = document.getElementById('farmer-select');
+                    var fieldSelect = document.getElementById('field-select');
+                    
+                    if (farmerSelect &amp;&amp; fieldSelect) {
+                        farmerSelect.addEventListener('change', function () {
+                            var farmerId = this.value;
+                            if (!farmerId) {
+                                fieldSelect.disabled = true;
+                                fieldSelect.innerHTML = '&lt;option value=""&gt;-- Select Farmer First --&lt;/option&gt;';
+                                return;
+                            }
+                            
+                            // Make JSON-RPC call using fetch
+                            fetch('/drone_spraying/fields_json', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    jsonrpc: '2.0',
+                                    method: 'call',
+                                    params: {
+                                        farmer_id: farmerId
+                                    }
+                                })
+                            })
+                            .then(response =&gt; response.json())
+                            .then(data =&gt; {
+                                var fieldsList = data.result || [];
+                                fieldSelect.disabled = false;
+                                if (fieldsList.length === 0) {
+                                    fieldSelect.innerHTML = '&lt;option value=""&gt;-- No fields registered --&lt;/option&gt;';
+                                } else {
+                                    var options = '&lt;option value="" disabled selected&gt;-- Select Field --&lt;/option&gt;';
+                                    fieldsList.forEach(function (field) {
+                                        options += '&lt;option value="' + field.id + '"&gt;' + field.name + ' (' + field.area + ' Acres - Crop: ' + field.crop + ')&lt;/option&gt;';
+                                    });
+                                    fieldSelect.innerHTML = options;
+                                }
+                            })
+                            .catch(error =&gt; {
+                                console.error('Error loading fields:', error);
+                            });
+                        });
+                    }
+                    
+
+                });
+            </script>
+
+            <!-- Register Farmer Modal -->
+            <div class="modal fade" id="registerFarmerModal" tabindex="-1" aria-labelledby="registerFarmerModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-0" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); overflow: hidden;">
+                        <div class="modal-header bg-success text-white border-0 py-3">
+                            <h5 class="modal-title fw-bold" id="registerFarmerModalLabel"><i class="fa fa-user-plus me-2"/>Create Farmer Profile</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form action="/drone_spraying/register_farmer" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="modal-body p-4">
+                                <!-- Farmer Info Group -->
+                                <h6 class="text-success fw-bold mb-3 border-bottom pb-1">Farmer Information</h6>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-dark">Farmer Name *</label>
+                                    <input type="text" name="farmer_name" class="form-control" placeholder="Enter Full Name" required="required"/>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-dark">Mobile Number *</label>
+                                        <input type="tel" name="farmer_mobile" class="form-control" placeholder="Mobile Number" required="required"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-dark">Village *</label>
+                                        <input type="text" name="farmer_village" class="form-control" placeholder="Village Name" required="required"/>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-dark">Email (Optional)</label>
+                                    <input type="email" name="farmer_email" class="form-control" placeholder="Email Address"/>
+                                </div>
+
+                                <!-- Field Info Group -->
+                                <h6 class="text-success fw-bold mt-4 mb-3 border-bottom pb-1">Field Information</h6>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-semibold text-dark">Field Name / Location *</label>
+                                    <input type="text" name="field_name" class="form-control" value="Main Field" placeholder="e.g. West Farm, Main Field" required="required"/>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-dark">Area (Acres) *</label>
+                                        <input type="number" step="0.1" name="field_area" class="form-control" value="5.0" min="0.1" required="required"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small fw-semibold text-dark">Current Crop *</label>
+                                        <input type="text" name="crop" class="form-control" placeholder="e.g. Rice, Wheat, Cotton" required="required"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer border-0 p-3 bg-light d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-success rounded-pill px-4 shadow-sm">Save Profile</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Booking Confirmation Receipt -->
+    <template id="drone_booking_success" name="Booking Confirmation">
+        <t t-call="website.layout">
+            <div class="drone-portal-body py-5" style="min-height: 80vh;">
+                <div class="container d-flex flex-column align-items-center justify-content-center">
+                    <div class="card border-0 shadow p-5 text-center w-100" style="max-width: 600px; border-radius: 20px;">
+                        <div class="text-success mb-3" style="font-size: 64px;">
+                            <i class="fa fa-check-circle"/>
+                        </div>
+                        <h2 class="fw-bold text-success">Request Registered Successfully!</h2>
+                        <p class="text-muted">Your service request has been logged and sent to our scheduling team.</p>
+                        
+                        <div class="bg-light p-4 rounded-3 border text-start my-4">
+                            <h5 class="fw-bold mb-3 border-bottom pb-2 text-dark">Service Request Summary</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Request Code:</span>
+                                <strong class="text-success font-monospace"><t t-out="drone_request.name"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Farmer Name:</span>
+                                <strong><t t-out="drone_request.farmer_id.name"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Target Field:</span>
+                                <strong><t t-out="drone_request.field_id.name"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Service Type:</span>
+                                <strong><t t-out="drone_request.service_id.name"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Preferred Date:</span>
+                                <strong><t t-out="drone_request.preferred_date"/></strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Preferred Time:</span>
+                                <strong style="text-transform: capitalize;"><t t-out="drone_request.preferred_time"/></strong>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 justify-content-center">
+                            <a href="/drone_spraying" class="btn btn-outline-success rounded-pill px-4">Home</a>
+                            <a t-attf-href="/drone_spraying/track?req_no=#{drone_request.name}" class="btn btn-success rounded-pill px-4 shadow-sm">Track Request Status</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Request Status Tracking Template -->
+    <template id="drone_tracking_portal" name="Track Request">
+        <t t-call="website.layout">
+            <div class="drone-portal-body py-5" style="min-height: 80vh;">
+                <div class="container d-flex flex-column align-items-center justify-content-center">
+                    
+                    <!-- Search Card -->
+                    <div class="card border-0 shadow p-5 text-center mb-4 w-100" style="max-width: 650px; border-radius: 20px;">
+                        <h3 class="fw-bold text-success mb-3"><i class="fa fa-search me-2"/>Track Flight &amp; Spray Logs</h3>
+                        <p class="text-muted small mb-4">Enter the Service Request Number (e.g. DSR/2026/00001) to view scheduling status and drone logs.</p>
+                        
+                        <form action="/drone_spraying/track" method="get" class="d-flex flex-column gap-3">
+                            <input type="text" name="req_no" class="form-control text-center font-monospace font-weight-bold" t-att-value="req_no" placeholder="DSR/2026/00001" required="required"/>
+                            <button type="submit" class="btn btn-success rounded-pill btn-lg shadow-sm">Query Service Records</button>
+                        </form>
+                    </div>
+
+                    <!-- Error Alert -->
+                    <t t-if="error_msg">
+                        <div class="alert alert-danger rounded-pill px-4 shadow-sm mb-4" role="alert">
+                            <i class="fa fa-exclamation-triangle me-2"/> <t t-out="error_msg"/>
+                        </div>
+                    </t>
+
+                    <!-- Tracking Result -->
+                    <t t-if="drone_request">
+                        <div class="card border-0 shadow p-5 w-100" style="max-width: 850px; border-radius: 20px;">
+                            
+                            <!-- Header Details -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                                <div>
+                                    <h3 class="text-success fw-bold m-0"><span t-field="drone_request.name"/></h3>
+                                    <span class="text-muted small">Requested on <t t-out="drone_request.request_date"/></span>
+                                </div>
+                                <span class="badge bg-success py-2 px-3 fs-6" style="text-transform: uppercase;"><t t-out="drone_request.state"/></span>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="position-relative mb-5 px-3">
+                                <div class="progress" style="height: 6px;">
+                                    <t t-set="progress_val" t-value="10"/>
+                                    <t t-if="drone_request.state == 'submitted'" t-set="progress_val" t-value="30"/>
+                                    <t t-elif="drone_request.state == 'confirmed'" t-set="progress_val" t-value="50"/>
+                                    <t t-elif="drone_request.state == 'scheduled'" t-set="progress_val" t-value="75"/>
+                                    <t t-elif="drone_request.state == 'completed'" t-set="progress_val" t-value="100"/>
+                                    <t t-elif="drone_request.state == 'cancelled'" t-set="progress_val" t-value="0"/>
+                                    
+                                    <div class="progress-bar bg-success" role="progressbar" t-attf-style="width: #{progress_val}%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-2 text-muted small">
+                                    <span t-att-class="'fw-bold text-success' if drone_request.state == 'draft' else ''">Draft</span>
+                                    <span t-att-class="'fw-bold text-success' if drone_request.state == 'submitted' else ''">Submitted</span>
+                                    <span t-att-class="'fw-bold text-success' if drone_request.state == 'confirmed' else ''">Confirmed</span>
+                                    <span t-att-class="'fw-bold text-success' if drone_request.state == 'scheduled' else ''">Scheduled</span>
+                                    <span t-att-class="'fw-bold text-success' if drone_request.state == 'completed' else ''">Completed</span>
+                                </div>
+                            </div>
+
+                            <!-- Detail Cards -->
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-success fw-bold border-bottom pb-2">Farmer &amp; Crop Land</h5>
+                                    <div class="mb-2"><strong>Farmer Name:</strong> <span t-field="drone_request.farmer_id.name"/></div>
+                                    <div class="mb-2"><strong>Target Field:</strong> <span t-field="drone_request.field_id.name"/> (<span t-field="drone_request.field_id.code"/>)</div>
+                                    <div class="mb-2"><strong>Area Size:</strong> <span t-field="drone_request.field_id.area"/> <span t-field="drone_request.field_id.area_unit"/></div>
+                                    <div class="mb-2"><strong>Crop:</strong> <span t-field="drone_request.crop"/></div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-4">
+                                    <h5 class="text-success fw-bold border-bottom pb-2">Flight Assignment</h5>
+                                    <div class="mb-2"><strong>Assigned Pilot:</strong> <t t-if="drone_request.pilot_id"><span t-field="drone_request.pilot_id.name"/></t><t t-else=""><em class="text-muted">Not assigned yet</em></t></div>
+                                    <div class="mb-2"><strong>Assigned Drone:</strong> <t t-if="drone_request.drone_id"><span t-field="drone_request.drone_id.name"/> (<span t-field="drone_request.drone_id.code"/>)</t><t t-else=""><em class="text-muted">Not assigned yet</em></t></div>
+                                    <div class="mb-2"><strong>Planned Area:</strong> <span t-field="drone_request.planned_area"/> Acres</div>
+                                    <div class="mb-2"><strong>Preferred Schedule:</strong> <span t-field="drone_request.preferred_date"/> (<span t-field="drone_request.preferred_time" style="text-transform: capitalize;"/>)</div>
+                                </div>
+                            </div>
+
+                            <!-- Spraying Job Logs -->
+                            <t t-if="jobs">
+                                <div class="mt-4 pt-4 border-top">
+                                    <h4 class="fw-bold text-success mb-3"><i class="fa fa-play-circle me-2"/>Active Operation Logs</h4>
+                                    
+                                    <t t-foreach="jobs" t-as="job">
+                                        <div class="bg-light p-4 rounded-3 border mb-3">
+                                            <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                                                <h6 class="fw-bold text-primary font-monospace m-0">Job Reference: <span t-field="job.name"/></h6>
+                                                <span class="badge text-bg-info" style="text-transform: uppercase;"><t t-out="job.state"/></span>
+                                            </div>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-sm-6">
+                                                    <div><strong>Actual Sprayed Area:</strong> <span t-field="job.actual_area"/> Acres</div>
+                                                    <div><strong>Spray Quantity:</strong> <span t-field="job.spray_qty"/> L</div>
+                                                    <div><strong>Operating Window:</strong> <span t-field="job.start_time"/> - <span t-field="job.end_time"/></div>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <div><strong>Weather:</strong> <span t-field="job.weather"/></div>
+                                                    <div><strong>Temperature:</strong> <span t-field="job.temperature"/> °C</div>
+                                                    <div><strong>Wind Speed:</strong> <span t-field="job.wind_speed"/> km/h</div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Operations photos -->
+                                            <div class="row">
+                                                <div class="col-6 text-center" t-if="job.photo_before">
+                                                    <span class="d-block small text-muted mb-1">Pre-Spray Crop Photo</span>
+                                                    <img t-attf-src="data:image/png;base64,#{job.photo_before}" class="img-fluid rounded-3 border" style="max-height: 180px; object-fit: cover;"/>
+                                                </div>
+                                                <div class="col-6 text-center" t-if="job.photo_after">
+                                                    <span class="d-block small text-muted mb-1">Post-Spray Verification</span>
+                                                    <img t-attf-src="data:image/png;base64,#{job.photo_after}" class="img-fluid rounded-3 border" style="max-height: 180px; object-fit: cover;"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+
+                        </div>
+                    </t>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+</odoo>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_farmer_tree" model="ir.ui.view">
+        <field name="name">drone.farmer.tree</field>
+        <field name="model">drone.farmer</field>
+        <field name="arch" type="xml">
+            <list string="Farmers">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="village"/>
+                <field name="city"/>
+                <field name="state_id"/>
+                <field name="field_count" string="Fields"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_farmer_form" model="ir.ui.view">
+        <field name="name">drone.farmer.form</field>
+        <field name="model">drone.farmer</field>
+        <field name="arch" type="xml">
+            <form string="Farmer">
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fields" type="object" class="oe_stat_button" icon="fa-th-large">
+                            <field name="field_count" widget="statinfo" string="Fields"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="code" class="text-muted"/>
+                        </h1>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Ram Singh"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Contact details">
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="partner_id" readonly="1" options="{'no_open': False}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Address Details">
+                            <field name="street" placeholder="Street Address..."/>
+                            <field name="village" placeholder="Village"/>
+                            <field name="city" placeholder="City"/>
+                            <field name="state_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="zip" placeholder="Pincode"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Fields Details" name="fields">
+                            <field name="field_ids" readonly="1">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="area"/>
+                                    <field name="area_unit"/>
+                                    <field name="crop"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal remarks and notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_drone_farmer_kanban" model="ir.ui.view">
+        <field name="name">drone.farmer.kanban</field>
+        <field name="model">drone.farmer</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-bold fs-5 text-primary"><field name="name"/></span>
+                                <span class="badge text-bg-secondary"><field name="code"/></span>
+                            </div>
+                            <div class="text-muted small flex-grow-1">
+                                <div t-if="record.mobile.raw_value"><i class="fa fa-phone me-1"/> <field name="mobile"/></div>
+                                <div t-if="record.email.raw_value"><i class="fa fa-envelope me-1"/> <field name="email"/></div>
+                                <div t-if="record.village.raw_value or record.city.raw_value">
+                                    <i class="fa fa-map-marker me-1"/> 
+                                    <span t-if="record.village.raw_value"><field name="village"/>, </span>
+                                    <field name="city"/>
+                                </div>
+                            </div>
+                            <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                                <span class="badge text-bg-info"><field name="field_count"/> Fields</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_farmer_search" model="ir.ui.view">
+        <field name="name">drone.farmer.search</field>
+        <field name="model">drone.farmer</field>
+        <field name="arch" type="xml">
+            <search string="Search Farmers">
+                <field name="name" string="Farmer Name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="village"/>
+                <field name="city"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Village" name="group_by_village" context="{'group_by': 'village'}"/>
+                    <filter string="City" name="group_by_city" context="{'group_by': 'city'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_farmer" model="ir.actions.act_window">
+        <field name="name">Farmers</field>
+        <field name="res_model">drone.farmer</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_drone_farmer_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a new Farmer!
+            </p>
+            <p>
+                Add farmers contact details and addresses to start managing their crop fields and service requests.
+            </p>
+        </field>
+    </record>
+</odoo>

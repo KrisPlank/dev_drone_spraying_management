@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Farmer Sequence -->
+        <record id="seq_drone_farmer" model="ir.sequence">
+            <field name="name">Farmer Sequence</field>
+            <field name="code">drone.farmer</field>
+            <field name="prefix">FARM/2026/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Service Request Sequence -->
+        <record id="seq_drone_spraying_request" model="ir.sequence">
+            <field name="name">Service Request Sequence</field>
+            <field name="code">drone.spraying.request</field>
+            <field name="prefix">DSR/2026/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Spraying Job Sequence -->
+        <record id="seq_drone_spraying_job" model="ir.sequence">
+            <field name="name">Spraying Job Sequence</field>
+            <field name="code">drone.spraying.job</field>
+            <field name="prefix">DSJ/2026/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Maintenance Sequence -->
+        <record id="seq_drone_spraying_maintenance" model="ir.sequence">
+            <field name="name">Drone Maintenance Sequence</field>
+            <field name="code">drone.spraying.maintenance</field>
+            <field name="prefix">DSM/2026/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

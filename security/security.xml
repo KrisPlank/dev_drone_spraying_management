@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Category -->
+        <record id="module_category_drone_spraying" model="res.groups.privilege">
+            <field name="name">Drone Spraying Service</field>
+            <field name="description">Manage drone spraying services and pilot logs.</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- User Group -->
+        <record id="group_drone_user" model="res.groups">
+            <field name="name">Drone Spraying User</field>
+            <field name="privilege_id" ref="module_category_drone_spraying"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Manager Group -->
+        <record id="group_drone_manager" model="res.groups">
+            <field name="name">Drone Spraying Manager</field>
+            <field name="privilege_id" ref="module_category_drone_spraying"/>
+            <field name="implied_ids" eval="[(4, ref('group_drone_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

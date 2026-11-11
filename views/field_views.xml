@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_field_tree" model="ir.ui.view">
+        <field name="name">drone.field.tree</field>
+        <field name="model">drone.field</field>
+        <field name="arch" type="xml">
+            <list string="Fields">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="farmer_id"/>
+                <field name="area"/>
+                <field name="area_unit"/>
+                <field name="crop"/>
+                <field name="crop_variety"/>
+                <field name="crop_stage"/>
+                <field name="village"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_field_form" model="ir.ui.view">
+        <field name="name">drone.field.form</field>
+        <field name="model">drone.field</field>
+        <field name="arch" type="xml">
+            <form string="Field">
+                <sheet>
+                    <!-- Smart Buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="request_count" widget="statinfo" string="Requests"/>
+                        </button>
+                        <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-play-circle">
+                            <field name="job_count" widget="statinfo" string="Jobs"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="code" placeholder="Field Code e.g. FLD001"/>
+                        </h1>
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="Field Name e.g. North Wheat Field"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Ownership &amp; Location">
+                            <field name="farmer_id" options="{'no_open': False, 'no_create': False}"/>
+                            <field name="village" placeholder="Village"/>
+                            <field name="address" placeholder="Address/Landmark..." rows="2"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Land Specification">
+                            <label for="area"/>
+                            <div class="o_row">
+                                <field name="area"/>
+                                <field name="area_unit" class="oe_inline"/>
+                            </div>
+                            <field name="latitude"/>
+                            <field name="longitude"/>
+                        </group>
+                    </group>
+
+                    <group string="Crop Details">
+                        <group>
+                            <field name="crop" placeholder="e.g. Wheat"/>
+                            <field name="crop_variety" placeholder="e.g. Lokwan"/>
+                        </group>
+                        <group>
+                            <field name="crop_stage" placeholder="e.g. Tillering"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description &amp; Notes" name="notes">
+                            <field name="notes" placeholder="Soil parameters, spray instructions, obstacles to avoid..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_drone_field_kanban" model="ir.ui.view">
+        <field name="name">drone.field.kanban</field>
+        <field name="model">drone.field</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-bold fs-5 text-primary"><field name="name"/></span>
+                                <span class="badge text-bg-secondary"><field name="code"/></span>
+                            </div>
+                            <div class="text-muted small flex-grow-1">
+                                <div><strong>Farmer:</strong> <field name="farmer_id"/></div>
+                                <div t-if="record.crop.raw_value"><strong>Crop:</strong> <field name="crop"/> (<field name="crop_stage"/>)</div>
+                                <div t-if="record.village.raw_value"><strong>Village:</strong> <field name="village"/></div>
+                            </div>
+                            <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                                <span class="badge text-bg-success"><field name="area"/> <field name="area_unit"/></span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_field_search" model="ir.ui.view">
+        <field name="name">drone.field.search</field>
+        <field name="model">drone.field</field>
+        <field name="arch" type="xml">
+            <search string="Search Fields">
+                <field name="name" string="Field Name/Code" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="farmer_id"/>
+                <field name="crop"/>
+                <field name="village"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Farmer" name="group_by_farmer" context="{'group_by': 'farmer_id'}"/>
+                    <filter string="Crop" name="group_by_crop" context="{'group_by': 'crop'}"/>
+                    <filter string="Village" name="group_by_village" context="{'group_by': 'village'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_field" model="ir.actions.act_window">
+        <field name="name">Fields</field>
+        <field name="res_model">drone.field</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_drone_field_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a Crop Field!
+            </p>
+            <p>
+                Add fields for farmers, define acreage, crop variety, stages, and GPS coordinate markers.
+            </p>
+        </field>
+    </record>
+</odoo>

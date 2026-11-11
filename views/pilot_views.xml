@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->          
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_spraying_pilot_tree" model="ir.ui.view">
+        <field name="name">drone.spraying.pilot.tree</field>
+        <field name="model">drone.spraying.pilot</field>
+        <field name="arch" type="xml">
+            <list string="Pilots">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="mobile"/>
+                <field name="email"/>
+                <field name="certification_number"/>
+                <field name="certification_expiry"/>
+                <field name="certification_status" widget="badge" decoration-success="certification_status == 'valid'" decoration-warning="certification_status == 'expiring_soon'" decoration-danger="certification_status == 'expired'"/>
+                <field name="status" widget="badge" decoration-success="status == 'available'" decoration-info="status == 'scheduled'" decoration-warning="status == 'on_duty'" decoration-danger="status == 'leave'" decoration-muted="status == 'inactive'"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_spraying_pilot_form" model="ir.ui.view">
+        <field name="name">drone.spraying.pilot.form</field>
+        <field name="model">drone.spraying.pilot</field>
+        <field name="arch" type="xml">
+            <form string="Pilot / Operator">
+                <header>
+                    <!-- Leave Management Buttons -->
+                    <button name="action_set_leave" string="Set on Leave" type="object"
+                        class="btn-warning"
+                        invisible="status not in ('available', 'scheduled', 'on_duty')"
+                        confirm="Are you sure you want to put this pilot on Leave?"/>
+                    <button name="action_return_from_leave" string="Return from Leave" type="object"
+                        class="oe_highlight"
+                        invisible="status != 'leave'"/>
+                    <!-- Inactive Management Buttons -->
+                    <!-- <button name="action_set_inactive" string="Mark Inactive" type="object"
+                        class="btn-secondary"
+                        invisible="status not in ('available', 'leave')"
+                        confirm="Mark this pilot as Inactive? They will not appear in job assignments."/> -->
+                    <button name="action_reactivate" string="Reactivate Pilot" type="object"
+                        class="oe_highlight"
+                        invisible="status != 'inactive'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="available,scheduled,on_duty,leave"/>
+                </header>
+                <sheet>
+                    <!-- Warning Ribbons -->
+                    <widget name="web_ribbon" title="Expired License" bg_color="text-bg-danger" invisible="certification_status != 'expired'"/>
+                    <widget name="web_ribbon" title="License Expiring" bg_color="text-bg-warning" invisible="certification_status != 'expiring_soon'"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Capt. Vikram Singh"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Personal &amp; HR Info">
+                            <field name="employee_id" options="{'no_open': False}"/>
+                            <field name="mobile" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="experience" placeholder="e.g. 3 Years, 500+ Flights"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Certification Details">
+                            <field name="certification_number" placeholder="e.g. DGCA-RPL-1234"/>
+                            <field name="certification_expiry"/>
+                            <field name="certification_status" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Pilot Notes" name="notes">
+                            <field name="notes" placeholder="Log flying hours details, drone type expertise notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_drone_spraying_pilot_kanban" model="ir.ui.view">
+        <field name="name">drone.spraying.pilot.kanban</field>
+        <field name="model">drone.spraying.pilot</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column h-100">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-bold fs-5 text-primary"><field name="name"/></span>
+                                <span class="badge text-bg-secondary"><field name="experience"/></span>
+                            </div>
+                            <div class="text-muted small flex-grow-1">
+                                <div><strong>Mobile:</strong> <field name="mobile"/></div>
+                                <div><strong>Email:</strong> <field name="email"/></div>
+                                <div><strong>Cert No:</strong> <field name="certification_number"/></div>
+                            </div>
+                            <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                                <field name="status" widget="label_selection" options="{'classes': {'available': 'success', 'scheduled': 'info', 'on_duty': 'warning', 'leave': 'danger', 'inactive': 'muted'}}"/>
+                                <span t-if="certification_status == 'expired'" class="badge bg-danger">Expired</span>
+                                <span t-elif="certification_status == 'expiring_soon'" class="badge bg-warning">License Expiring</span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_spraying_pilot_search" model="ir.ui.view">
+        <field name="name">drone.spraying.pilot.search</field>
+        <field name="model">drone.spraying.pilot</field>
+        <field name="arch" type="xml">
+            <search string="Search Pilots">
+                <field name="name" string="Pilot Name" filter_domain="['|', ('name', 'ilike', self), ('certification_number', 'ilike', self)]"/>
+                <field name="employee_id"/>
+                <field name="status"/>
+                <filter string="Available" name="status_available" domain="[('status', '=', 'available')]"/>
+                <filter string="Expired License" name="license_expired" domain="[('certification_status', '=', 'expired')]"/>
+                <filter string="License Expiring Soon" name="license_expiring" domain="[('certification_status', '=', 'expiring_soon')]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Certification Status" name="group_by_cert" context="{'group_by': 'certification_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_spraying_pilot" model="ir.actions.act_window">
+        <field name="name">Pilots</field>
+        <field name="res_model">drone.spraying.pilot</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_pilot_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a Pilot / Drone Operator!
+            </p>
+            <p>
+                Add pilot details, Certification DGCA RPL licenses, expiry warnings, and track operational flight statuses.
+            </p>
+        </field>
+    </record>
+</odoo>

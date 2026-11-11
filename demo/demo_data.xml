@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Drones -->
+        <record id="drone_1" model="drone.spraying.drone">
+            <field name="name">AeroSpray Hexa-10</field>
+            <field name="code">DRN-001</field>
+            <field name="manufacturer">DJI</field>
+            <field name="model">Agras T30</field>
+            <field name="serial_no">SN-AGRAST30-8912</field>
+            <field name="registration_no">DGCA-DRN-2025-001</field>
+            <field name="tank_capacity">30.0</field>
+            <field name="status">available</field>
+            <field name="purchase_date">2026-02-15</field>
+            <field name="notes">Primary high-capacity liquid spraying drone.</field>
+            <field name="warranty_provider">DJI Care Enterprise</field>
+            <field name="warranty_start_date">2026-02-15</field>
+            <field name="warranty_end_date">2027-02-15</field>
+            <field name="warranty_details">Covers all crash damage, component replacements, and mechanical servicing.</field>
+            <field name="insurance_policy_no">POL-AGRI-10023</field>
+            <field name="insurance_expiry_date">2027-02-15</field>
+            <field name="flight_permit_no">UA-PERMIT-00821</field>
+            <field name="permit_expiry_date">2027-06-30</field>
+            <field name="service_interval_hours">50.0</field>
+            <field name="next_service_description">Standard 50-hour pump inspection, motor calibration, and nozzle cleaning.</field>
+        </record>
+
+        <record id="drone_2" model="drone.spraying.drone">
+            <field name="name">AeroSpray Octa-40</field>
+            <field name="code">DRN-002</field>
+            <field name="manufacturer">DJI</field>
+            <field name="model">Agras T40</field>
+            <field name="serial_no">SN-AGRAST40-9281</field>
+            <field name="registration_no">DGCA-DRN-2025-002</field>
+            <field name="tank_capacity">40.0</field>
+            <field name="status">available</field>
+            <field name="purchase_date">2026-05-20</field>
+            <field name="notes">Advanced ultra-capacity crop protection drone.</field>
+            <field name="warranty_provider">DJI Global Care</field>
+            <field name="warranty_start_date">2026-05-20</field>
+            <field name="warranty_end_date">2028-05-20</field>
+            <field name="warranty_details">2-year extended warranty for batteries, controllers, and propulsion system.</field>
+            <field name="insurance_policy_no">POL-AGRI-10049</field>
+            <field name="insurance_expiry_date">2027-05-20</field>
+            <field name="flight_permit_no">UA-PERMIT-00844</field>
+            <field name="permit_expiry_date">2027-09-15</field>
+            <field name="service_interval_hours">100.0</field>
+            <field name="next_service_description">Centrifugal sprinkler cleaning, radar test, and compass calibration.</field>
+        </record>
+
+        <record id="drone_3" model="drone.spraying.drone">
+            <field name="name">CropGuard Quad-16</field>
+            <field name="code">DRN-003</field>
+            <field name="manufacturer">XAG</field>
+            <field name="model">V40</field>
+            <field name="serial_no">SN-XAGV40-3482</field>
+            <field name="registration_no">DGCA-DRN-2025-003</field>
+            <field name="tank_capacity">16.0</field>
+            <field name="status">available</field>
+            <field name="purchase_date">2025-08-20</field>
+            <field name="notes">Lightweight maneuverable quadcopter drone for smaller terrains.</field>
+            <field name="warranty_provider">XAG Shield Premium</field>
+            <field name="warranty_start_date">2025-08-20</field>
+            <field name="warranty_end_date">2026-08-20</field>
+            <field name="warranty_details">1-year parts warranty for structural frame, speed controllers, and GPS module.</field>
+            <field name="insurance_policy_no">POL-AGRI-08732</field>
+            <field name="insurance_expiry_date">2026-08-20</field>
+            <field name="flight_permit_no">UA-PERMIT-00511</field>
+            <field name="permit_expiry_date">2026-11-30</field>
+            <field name="service_interval_hours">30.0</field>
+            <field name="next_service_description">Battery contact inspection, propeller replacement set, and remote control link test.</field>
+        </record>
+
+        <!-- Farmers -->
+        <record id="farmer_1" model="drone.farmer">
+            <field name="name">Ram Singh</field>
+            <field name="mobile">9876543210</field>
+            <field name="email">ram.singh@farmmail.com</field>
+            <field name="street">123 Kalyanpura Farm</field>
+            <field name="village">Kalyanpura</field>
+            <field name="city">Jaipur</field>
+            <field name="zip">302020</field>
+            <field name="notes">Veteran wheat and mustard farmer in Jaipur district.</field>
+        </record>
+
+        <record id="farmer_2" model="drone.farmer">
+            <field name="name">Vijay Patel</field>
+            <field name="mobile">9876543211</field>
+            <field name="email">vijay.patel@farmmail.com</field>
+            <field name="street">Sector 4 Navagam Road</field>
+            <field name="village">Navagam</field>
+            <field name="city">Anand</field>
+            <field name="zip">388001</field>
+            <field name="notes">Large-scale commercial rice cultivator.</field>
+        </record>
+
+        <!-- Fields (Ram Singh) -->
+        <record id="field_1_1" model="drone.field">
+            <field name="name">Ram East Wheat Field</field>
+            <field name="farmer_id" ref="farmer_1"/>
+            <field name="code">FLD-RS-01</field>
+            <field name="area">15.0</field>
+            <field name="area_unit">acre</field>
+            <field name="crop">Wheat</field>
+            <field name="crop_variety">Lokwan</field>
+            <field name="crop_stage">Vegetative</field>
+            <field name="village">Kalyanpura</field>
+            <field name="address">Kalyanpura East Fields Sector B</field>
+            <field name="latitude">26.9124</field>
+            <field name="longitude">75.7873</field>
+            <field name="notes">Flat rectangular field, no major obstructions.</field>
+        </record>
+
+        <record id="field_1_2" model="drone.field">
+            <field name="name">Ram West Mustard Field</field>
+            <field name="farmer_id" ref="farmer_1"/>
+            <field name="code">FLD-RS-02</field>
+            <field name="area">8.5</field>
+            <field name="area_unit">acre</field>
+            <field name="crop">Mustard</field>
+            <field name="crop_variety">Pusa Bold</field>
+            <field name="crop_stage">Flowering</field>
+            <field name="village">Kalyanpura</field>
+            <field name="address">Kalyanpura West Fields Sector A</field>
+            <field name="latitude">26.9112</field>
+            <field name="longitude">75.7811</field>
+            <field name="notes">Warning: High voltage transmission lines border the western edge.</field>
+        </record>
+
+        <!-- Fields (Vijay Patel) -->
+        <record id="field_2_1" model="drone.field">
+            <field name="name">Vijay South Rice Field</field>
+            <field name="farmer_id" ref="farmer_2"/>
+            <field name="code">FLD-VP-01</field>
+            <field name="area">22.0</field>
+            <field name="area_unit">acre</field>
+            <field name="crop">Rice</field>
+            <field name="crop_variety">Basmati 370</field>
+            <field name="crop_stage">Tillering</field>
+            <field name="village">Navagam</field>
+            <field name="address">Navagam South Irrigation Sector 3</field>
+            <field name="latitude">22.5560</field>
+            <field name="longitude">72.9518</field>
+            <field name="notes">Wet land, drone takeoff pad required near access road.</field>
+        </record>
+
+        <!-- Services -->
+        <record id="service_pesticide" model="drone.spraying.service">
+            <field name="name">Pesticide Spraying</field>
+            <field name="service_type">pesticide</field>
+            <field name="description">Standard pesticide application for controlling insects and common crop pests.</field>
+            <field name="price">15.0</field>
+            <field name="price_unit">acre</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="service_fertilizer" model="drone.spraying.service">
+            <field name="name">Liquid Fertilizer Spraying</field>
+            <field name="service_type">fertilizer</field>
+            <field name="description">High-efficiency micronutrient and urea liquid spraying to boost growth.</field>
+            <field name="price">20.0</field>
+            <field name="price_unit">acre</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="service_fungicide" model="drone.spraying.service">
+            <field name="name">Fungicide Spraying</field>
+            <field name="service_type">fungicide</field>
+            <field name="description">Targeted fungicide treatment to prevent fungal infections and crop diseases.</field>
+            <field name="price">18.0</field>
+            <field name="price_unit">acre</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="service_crop_protection" model="drone.spraying.service">
+            <field name="name">Specialist Crop Protection</field>
+            <field name="service_type">crop_protection</field>
+            <field name="description">A complete full-spectrum crop protection package with advanced monitoring.</field>
+            <field name="price">150.0</field>
+            <field name="price_unit">fixed</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Pilots -->
+        <record id="pilot_1" model="drone.spraying.pilot">
+            <field name="name">Amit Sharma</field>
+            <field name="mobile">9829098290</field>
+            <field name="email">amit.sharma@dronespray.com</field>
+            <field name="certification_number">CERT-2025-0089</field>
+            <field name="certification_expiry">2027-12-31</field>
+            <field name="experience">3 Years of Agri-Drone Operation</field>
+            <field name="status">available</field>
+            <field name="notes">Certified for heavy payload DJI Agras series operations.</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="pilot_2" model="drone.spraying.pilot">
+            <field name="name">Sanjay Kumar</field>
+            <field name="mobile">9829098291</field>
+            <field name="email">sanjay.kumar@dronespray.com</field>
+            <field name="certification_number">CERT-2025-0144</field>
+            <field name="certification_expiry">2027-10-15</field>
+            <field name="experience">2 Years of Drone Operations</field>
+            <field name="status">available</field>
+            <field name="notes">Experienced in hilly terrains and complex farm layouts.</field>
+            <field name="active">True</field>
+        </record>
+    </data>
+</odoo>

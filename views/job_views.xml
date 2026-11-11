@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- List View -->
+    <record id="view_drone_spraying_job_tree" model="ir.ui.view">
+        <field name="name">drone.spraying.job.tree</field>
+        <field name="model">drone.spraying.job</field>
+        <field name="arch" type="xml">
+            <list string="Spraying Jobs" decoration-info="state == 'draft'" decoration-warning="state == 'scheduled'" decoration-primary="state == 'in_progress'" decoration-success="state == 'completed'" decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="farmer_id"/>
+                <field name="field_id"/>
+                <field name="service_id"/>
+                <field name="scheduled_date"/>
+                <field name="drone_id"/>
+                <field name="pilot_id"/>
+                <field name="planned_area"/>
+                <field name="actual_area"/>
+                <field name="total_amount"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="view_drone_spraying_job_calendar" model="ir.ui.view">
+        <field name="name">drone.spraying.job.calendar</field>
+        <field name="model">drone.spraying.job</field>
+        <field name="arch" type="xml">
+            <calendar string="Spraying Schedule" date_start="scheduled_date" color="pilot_id" mode="month" event_open_popup="true">
+                <field name="farmer_id"/>
+                <field name="field_id"/>
+                <field name="drone_id" avatar_field="image_128"/>
+                <field name="pilot_id" avatar_field="image_128"/>
+                <field name="state" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_drone_spraying_job_form" model="ir.ui.view">
+        <field name="name">drone.spraying.job.form</field>
+        <field name="model">drone.spraying.job</field>
+        <field name="arch" type="xml">
+            <form string="Spraying Job">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Start Job" type="object" class="oe_highlight" invisible="state != 'scheduled'"/>
+                    <button name="action_complete" string="Complete Job" type="object" class="oe_highlight" invisible="state != 'in_progress'"/>
+                    <button name="action_create_invoice" string="Create Invoice" type="object" class="oe_highlight" invisible="state != 'completed' or invoice_id != False"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="state in ('draft', 'completed', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,scheduled,in_progress,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="invoice_id == False">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Invoice</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="FARMER">
+                            <field name="farmer_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="field_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="village" readonly="1" string="Village"/>
+                        </group>
+                        <group string="SPRAYING">
+                            <field name="service_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="crop" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="planned_area" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="actual_area" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="rate" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="tax_id" options="{'no_create': True}" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="extra_charges" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="discount" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="service_amount" string="Service Amount"/>
+                            <field name="tax_amount" string="Tax Amount"/>
+                            <field name="total_amount" string="Total Amount" class="oe_subtotal_footer_separator"/>
+                            <field name="manager_approved" groups="dev_drone_spraying_management.group_drone_manager"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="ASSIGNMENT">
+                            <field name="drone_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="pilot_id" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="scheduled_date" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                        <group string="OPERATION">
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="flight_hours" widget="float_time" readonly="state in ('completed', 'cancelled')"/>
+                            <label for="spray_qty"/>
+                            <div class="o_row">
+                                <field name="spray_qty" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="qty_unit" class="oe_inline" readonly="state in ('completed', 'cancelled')"/>
+                            </div>
+                            <field name="weather" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="temperature" readonly="state in ('completed', 'cancelled')"/>
+                            <field name="wind_speed" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                    </group>
+
+                    <group string="PHOTOS">
+                        <group>
+                            <field name="photo_before" widget="image" options="{'size': [300, 300]}" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                        <group>
+                            <field name="photo_after" widget="image" options="{'size': [300, 300]}" readonly="state in ('completed', 'cancelled')"/>
+                        </group>
+                    </group>
+
+                    <group string="NOTES">
+                        <field name="remarks" placeholder="Add operational notes, battery usage details, wind warnings..." nolabel="1" readonly="state in ('completed', 'cancelled')" colspan="2"/>
+                    </group>
+
+                </sheet>
+                <!-- Chatter -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_drone_spraying_job_search" model="ir.ui.view">
+        <field name="name">drone.spraying.job.search</field>
+        <field name="model">drone.spraying.job</field>
+        <field name="arch" type="xml">
+            <search string="Search Spraying Jobs">
+                <field name="name" string="Job Reference" filter_domain="['|', ('name', 'ilike', self), ('farmer_id.name', 'ilike', self)]"/>
+                <field name="farmer_id"/>
+                <field name="field_id"/>
+                <field name="drone_id"/>
+                <field name="pilot_id"/>
+                <field name="crop"/>
+                <field name="state"/>
+                <separator/>
+                <filter string="Draft" name="state_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Scheduled" name="state_scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="In Progress" name="state_in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Completed" name="state_completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="state_cancelled" domain="[('state', '=', 'cancelled')]"/>
+                
+                <group>
+                    <filter string="Farmer" name="group_by_farmer" context="{'group_by': 'farmer_id'}"/>
+                    <filter string="Drone" name="group_by_drone" context="{'group_by': 'drone_id'}"/>
+                    <filter string="Pilot" name="group_by_pilot" context="{'group_by': 'pilot_id'}"/>
+                    <filter string="Status" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Scheduled Date" name="group_by_date" context="{'group_by': 'scheduled_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_drone_spraying_job" model="ir.actions.act_window">
+        <field name="name">Spraying Jobs</field>
+        <field name="res_model">drone.spraying.job</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_job_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Record a Spraying Job!
+            </p>
+            <p>
+                Manage active pilot flight details, record water/chemical quantities, evaluate weather wind conditions, and create billing invoices.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action for Schedule Submenu (specifically calendar default) -->
+    <record id="action_drone_spraying_job_schedule" model="ir.actions.act_window">
+        <field name="name">Spraying Schedule</field>
+        <field name="res_model">drone.spraying.job</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="view_drone_spraying_job_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Spraying Job Calendar Scheduling
+            </p>
+        </field>
+    </record>
+</odoo>

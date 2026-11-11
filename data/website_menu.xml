@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Website header menu link for Drone Spraying Service -->
+        <record id="menu_drone_spraying" model="website.menu">
+            <field name="name">Drone Spraying</field>
+            <field name="url">/drone_spraying</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">48</field>
+        </record>
+    </data>
+</odoo>

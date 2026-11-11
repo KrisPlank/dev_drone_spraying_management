@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<!--
+Copyright (C) 2015 DevIntelle Consulting Service Pvt.Ltd (<http://www.devintellecs.com>).
+
+For Module Support : devintelle@gmail.com  or Skype : devintelle
+ -->
+<odoo>
+    <!-- Dashboard Client Action -->
+    <record id="action_drone_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">drone_spraying_dashboard</field>
+    </record>
+</odoo>
