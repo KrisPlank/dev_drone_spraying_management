@@ -36,6 +36,8 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
             <form string="Service Request">
                 <header>
                     <button name="action_submit" string="Submit" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_create_quote" string="Create Quotation" type="object" class="oe_highlight" invisible="state != 'submitted' or quote_count != 0"/>
+                    <button name="action_send_quote" string="Send Quotation" type="object" invisible="state != 'submitted' or quote_count == 0"/>
                     <button name="action_confirm" string="Confirm" type="object" class="oe_highlight" invisible="state != 'submitted'"/>
                     <button name="action_create_job" string="Create Spraying Job" type="object" class="oe_highlight" invisible="state != 'confirmed'"/>
                     <button name="action_draft" string="Set to Draft" type="object" invisible="state != 'cancelled'"/>
@@ -46,6 +48,9 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                     <div class="oe_button_box" name="button_box">
                         <button name="action_view_jobs" type="object" class="oe_stat_button" icon="fa-play-circle" invisible="job_count == 0">
                             <field name="job_count" widget="statinfo" string="Spraying Jobs"/>
+                        </button>
+                        <button name="action_view_quote" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="quote_count == 0">
+                            <field name="quote_count" widget="statinfo" string="Quotation"/>
                         </button>
                     </div>
 
@@ -68,6 +73,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                             <field name="preferred_time" readonly="state not in ('draft', 'submitted')"/>
                             <field name="priority" widget="priority" readonly="state not in ('draft', 'submitted')"/>
                             <field name="service_id" readonly="state not in ('draft', 'submitted')"/>
+                            <field name="tax_id" readonly="state not in ('draft', 'submitted')" options="{'no_create': True}"/>
                         </group>
                     </group>
 

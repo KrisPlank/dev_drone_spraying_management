@@ -37,6 +37,8 @@ Confirm the request and one button creates the scheduled job, carrying the farme
 
 On the day the pilot logs weather, wind and spray quantity, then the area covered. Spraying more than the registered field area needs a manager to sign off. The charge follows your pricing basis with extras, discount and tax, and the job prints as a signed service sheet.
 
+Create and send a Sales quotation from a submitted request. Once the customer accepts it, confirm the request and schedule the job. Completing the job updates the accepted order with the actual area and final charges, then creates the customer invoice.
+
 Drone spraying contractors, agri-service companies and crop protection providers use this, with the schedulers and pilots who run the fleet.
 
 Benefits:
@@ -53,6 +55,7 @@ Install it to run drone spraying from the booking page through to the invoice.
         'base',
         'mail',
         'account',
+        'sale',
         'payment',
         'account_payment',
         'hr',

@@ -23,6 +23,11 @@ class DroneSprayingRequest(models.Model):
     farmer_id = fields.Many2one('drone.farmer', string="Farmer", required=True, tracking=True)
     field_id = fields.Many2one('drone.field', string="Field", required=True, domain="[('farmer_id', '=', farmer_id)]", tracking=True)
     service_id = fields.Many2one('drone.spraying.service', string="Service", required=True, tracking=True)
+    tax_id = fields.Many2one(
+        'account.tax', string="Sales Tax",
+        domain="[('type_tax_use', '=', 'sale')]",
+        tracking=True,
+    )
     
     crop = fields.Char(string="Crop", tracking=True)
     planned_area = fields.Float(string="Planned Area", tracking=True)
@@ -53,6 +58,13 @@ class DroneSprayingRequest(models.Model):
     ], string="State", default='draft', tracking=True, readonly=True)
 
     job_count = fields.Integer(string="Jobs", compute="_compute_job_count")
+    sale_order_id = fields.Many2one('sale.order', string="Quotation", readonly=True, copy=False)
+    sale_order_line_id = fields.Many2one('sale.order.line', string="Quoted Service Line", readonly=True, copy=False)
+    quote_count = fields.Integer(string="Quotation Count", compute="_compute_quote_count")
+
+    def _compute_quote_count(self):
+        for rec in self:
+            rec.quote_count = 1 if rec.sale_order_id else 0
 
     @api.onchange('farmer_id')
     def _onchange_farmer_id(self):
@@ -82,7 +94,10 @@ class DroneSprayingRequest(models.Model):
         self.state = 'submitted'
 
     def action_confirm(self):
-        self.state = 'confirmed'
+        for rec in self:
+            if not rec.sale_order_id or rec.sale_order_id.state != 'sale':
+                raise ValidationError(_("Confirm the customer's accepted quotation before confirming this request."))
+            rec.state = 'confirmed'
 
     def action_draft(self):
         self.state = 'draft'
@@ -92,6 +107,8 @@ class DroneSprayingRequest(models.Model):
 
     def action_create_job(self):
         self.ensure_one()
+        if not self.sale_order_id or self.sale_order_id.state != 'sale':
+            raise ValidationError(_("An accepted customer quotation is required before creating a spraying job."))
         if not self.drone_id or not self.pilot_id:
             raise ValidationError(_("Please assign a Drone and a Pilot before creating the Spraying Job."))
         
@@ -119,7 +136,13 @@ class DroneSprayingRequest(models.Model):
             'service_id': self.service_id.id,
             'crop': self.crop or self.field_id.crop,
             'planned_area': self.planned_area or self.field_id.area,
-            'rate': self.service_id.price,
+            'rate': self.sale_order_line_id.price_unit,
+            'tax_id': self.tax_id.id or (
+                self.sale_order_line_id.tax_ids.id
+                if len(self.sale_order_line_id.tax_ids) == 1 else False
+            ),
+            'sale_order_id': self.sale_order_id.id,
+            'sale_order_line_id': self.sale_order_line_id.id,
             'drone_id': self.drone_id.id,
             'pilot_id': self.pilot_id.id,
             'scheduled_date': scheduled_datetime,
@@ -140,6 +163,68 @@ class DroneSprayingRequest(models.Model):
             'view_mode': 'form',
             'target': 'current',
         }
+
+    def action_create_quote(self):
+        self.ensure_one()
+        if self.state != 'submitted':
+            raise ValidationError(_("A quotation can only be created for a submitted service request."))
+        if self.sale_order_id and self.sale_order_id.state != 'cancel':
+            return self._get_quote_action()
+        if not self.farmer_id.partner_id:
+            raise ValidationError(_("The selected farmer is not linked to an Odoo Contact (res.partner)."))
+        if not self.service_id.product_id:
+            raise ValidationError(_("Please configure a Sales Product on the selected spraying service."))
+        if self.service_id.price_unit != 'fixed' and self.planned_area <= 0:
+            raise ValidationError(_("Enter a planned area greater than zero before creating a quotation."))
+
+        product = self.service_id.product_id
+        quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.planned_area
+        taxes = self.tax_id or product.taxes_id.filtered(
+            lambda tax: tax.company_id == self.env.company
+        )
+        line_vals = {
+            'name': _("%s - %s") % (self.service_id.name, self.field_id.name),
+            'product_id': product.id,
+            'product_uom_id': product.uom_id.id,
+            'product_uom_qty': quantity,
+            'price_unit': self.service_id.price,
+        }
+        if taxes:
+            line_vals['tax_ids'] = [(6, 0, taxes.ids)]
+
+        order = self.env['sale.order'].create({
+            'partner_id': self.farmer_id.partner_id.id,
+            'origin': self.name,
+            'order_line': [(0, 0, line_vals)],
+        })
+        self.write({
+            'sale_order_id': order.id,
+            'sale_order_line_id': order.order_line[:1].id,
+        })
+        return self._get_quote_action()
+
+    def _get_quote_action(self):
+        self.ensure_one()
+        return {
+            'name': _('Customer Quotation'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'sale.order',
+            'res_id': self.sale_order_id.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
+
+    def action_send_quote(self):
+        self.ensure_one()
+        if not self.sale_order_id or self.sale_order_id.state not in ('draft', 'sent'):
+            raise ValidationError(_("Create a quotation before sending it to the customer."))
+        return self.sale_order_id.action_quotation_send()
+
+    def action_view_quote(self):
+        self.ensure_one()
+        if not self.sale_order_id:
+            return {}
+        return self._get_quote_action()
 
     def action_view_jobs(self):
         self.ensure_one()

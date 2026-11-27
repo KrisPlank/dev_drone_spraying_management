@@ -27,6 +27,11 @@ class DroneSprayingService(models.Model):
     ], string="Service Type", required=True, default='pesticide')
     description = fields.Text(string="Description")
     price = fields.Float(string="Price", required=True, default=0.0)
+    product_id = fields.Many2one(
+        'product.product', string="Sales Product",
+        domain="[('sale_ok', '=', True)]",
+        help="Product used on customer quotations and invoices for this service.",
+    )
     price_unit = fields.Selection([
         ('acre', 'Per Acre'),
         ('hectare', 'Per Hectare'),

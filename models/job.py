@@ -79,6 +79,8 @@ class DroneSprayingJob(models.Model):
     currency_id = fields.Many2one('res.currency', string="Currency", default=lambda self: self.env.company.currency_id)
     
     invoice_id = fields.Many2one('account.move', string="Invoice", readonly=True, copy=False)
+    sale_order_id = fields.Many2one('sale.order', string="Customer Order", readonly=True, copy=False)
+    sale_order_line_id = fields.Many2one('sale.order.line', string="Quoted Service Line", readonly=True, copy=False)
     invoice_count = fields.Integer(string="Invoice Count", compute="_compute_invoice_count")
     manager_approved = fields.Boolean(string="Manager Approved", default=False, copy=False, tracking=True)
 
@@ -291,36 +293,46 @@ class DroneSprayingJob(models.Model):
             raise ValidationError(_("Invoices can only be created for completed spraying jobs."))
         if self.invoice_id:
             raise ValidationError(_("An invoice has already been created for this job."))
-        
-        # Find Sales Journal
-        journal = self.env['account.journal'].search([
-            ('type', '=', 'sale'), 
-            ('company_id', '=', self.env.company.id)
-        ], limit=1)
-        if not journal:
-            raise ValidationError(_("Please configure a sales journal for your company."))
 
-        partner = self.farmer_id.partner_id
-        if not partner:
-            raise ValidationError(_("The selected farmer is not linked to an Odoo Contact (res.partner)."))
+        if not self.sale_order_id or self.sale_order_id.state != 'sale':
+            raise ValidationError(_("An accepted customer quotation is required to create the invoice."))
+        if not self.sale_order_line_id:
+            raise ValidationError(_("The accepted quotation is missing its spraying service line."))
 
-        invoice_line_vals = {
-            'name': f"{self.service_id.name} - Job Ref: {self.name}",
-            'quantity': self.actual_area if self.service_id.price_unit != 'fixed' else 1.0,
-            'price_unit': self.rate,
-        }
-        if self.tax_id:
-            invoice_line_vals['tax_ids'] = [(6, 0, [self.tax_id.id])]
+        service_line = self.sale_order_line_id
+        quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.actual_area
+        service_line.write({'product_uom_qty': quantity})
+        if service_line.qty_delivered_method == 'manual':
+            service_line.write({'qty_delivered': quantity})
 
-        invoice_vals = {
-            'move_type': 'out_invoice',
-            'partner_id': partner.id,
-            'journal_id': journal.id,
-            'invoice_date': fields.Date.today(),
-            'invoice_line_ids': [(0, 0, invoice_line_vals)],
-        }
+        adjustment_lines = []
+        if self.extra_charges:
+            adjustment_lines.append({
+                'name': _("Extra charges - Job Ref: %s") % self.name,
+                'price_unit': self.extra_charges,
+            })
+        if self.discount:
+            adjustment_lines.append({
+                'name': _("Discount - Job Ref: %s") % self.name,
+                'price_unit': -self.discount,
+            })
+        for line_vals in adjustment_lines:
+            adjustment_line = self.env['sale.order.line'].create({
+                'order_id': self.sale_order_id.id,
+                'name': line_vals['name'],
+                'product_id': service_line.product_id.id,
+                'product_uom_id': service_line.product_uom_id.id,
+                'product_uom_qty': 1.0,
+                'price_unit': line_vals['price_unit'],
+                'tax_ids': [(6, 0, service_line.tax_ids.ids)],
+            })
+            if adjustment_line.qty_delivered_method == 'manual':
+                adjustment_line.write({'qty_delivered': 1.0})
 
-        invoice = self.env['account.move'].create(invoice_vals)
+        invoices = self.sale_order_id._create_invoices()
+        if not invoices:
+            raise ValidationError(_("Odoo did not create an invoice for the accepted quotation."))
+        invoice = invoices[:1]
         self.invoice_id = invoice.id
         return {
             'name': 'Customer Invoice',
