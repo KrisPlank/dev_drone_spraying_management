@@ -382,6 +382,13 @@ class DroneSprayingJob(models.Model):
         if not invoices:
             raise ValidationError(_("Odoo did not create an invoice for the accepted quotation."))
         invoice = invoices[:1]
+        if self.request_id:
+            service_invoice_lines = service_line.invoice_lines.filtered(
+                lambda line: line.move_id == invoice
+            )
+            service_invoice_lines.write({
+                'name': self.request_id._get_quote_line_description(),
+            })
         self.invoice_id = invoice.id
         return {
             'name': 'Customer Invoice',
