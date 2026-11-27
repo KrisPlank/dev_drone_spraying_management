@@ -79,8 +79,8 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                         </div>
                         <div class="col-md-3 col-sm-6 mb-3">
                             <div class="card metric-card border-0 shadow-sm p-4">
-                                <h2 class="fw-bold text-success mb-1"><t t-out="int(acres_count) or 845"/>+</h2>
-                                <span class="text-muted small text-uppercase fw-semibold">Acres Sprayed</span>
+                                <h2 class="fw-bold text-success mb-1"><t t-out="int(area_count) or 845"/>+</h2>
+                                <span class="text-muted small text-uppercase fw-semibold"><t t-out="area_unit_label"/> Sprayed</span>
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6 mb-3">
@@ -133,7 +133,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                                     <option value="" disabled="disabled" t-att-selected="not selected_field_id">-- Select Field --</option>
                                                     <t t-foreach="preselected_fields" t-as="field">
                                                         <option t-att-value="field.id" t-att-selected="field.id == selected_field_id">
-                                                            <t t-out="field.name"/> (<t t-out="field.area"/> Acres - Crop: <t t-out="field.crop"/>)
+                                                            <t t-out="field.name"/> (<t t-out="field.area"/> <t t-out="field.area_unit_label"/> - Crop: <t t-out="field.crop"/>)
                                                         </option>
                                                     </t>
                                                 </t>
@@ -249,7 +249,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 } else {
                                     var options = '&lt;option value="" disabled selected&gt;-- Select Field --&lt;/option&gt;';
                                     fieldsList.forEach(function (field) {
-                                        options += '&lt;option value="' + field.id + '"&gt;' + field.name + ' (' + field.area + ' Acres - Crop: ' + field.crop + ')&lt;/option&gt;';
+                                        options += '&lt;option value="' + field.id + '"&gt;' + field.name + ' (' + field.area + ' ' + field.area_unit + ' - Crop: ' + field.crop + ')&lt;/option&gt;';
                                     });
                                     fieldSelect.innerHTML = options;
                                 }
@@ -304,7 +304,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 </div>
                                 <div class="row">
                                     <div class="col-6">
-                                        <label class="form-label small fw-semibold text-dark">Area (Acres) *</label>
+                                        <label class="form-label small fw-semibold text-dark">Area (<t t-out="area_unit_label"/>) *</label>
                                         <input type="number" step="0.1" name="field_area" class="form-control" value="5.0" min="0.1" required="required"/>
                                     </div>
                                     <div class="col-6">
@@ -446,7 +446,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                     <h5 class="text-success fw-bold border-bottom pb-2">Flight Assignment</h5>
                                     <div class="mb-2"><strong>Assigned Pilot:</strong> <t t-if="drone_request.pilot_id"><span t-field="drone_request.pilot_id.name"/></t><t t-else=""><em class="text-muted">Not assigned yet</em></t></div>
                                     <div class="mb-2"><strong>Assigned Drone:</strong> <t t-if="drone_request.drone_id"><span t-field="drone_request.drone_id.name"/> (<span t-field="drone_request.drone_id.code"/>)</t><t t-else=""><em class="text-muted">Not assigned yet</em></t></div>
-                                    <div class="mb-2"><strong>Planned Area:</strong> <span t-field="drone_request.planned_area"/> Acres</div>
+                                    <div class="mb-2"><strong>Planned Area:</strong> <span t-field="drone_request.planned_area"/> <span t-field="drone_request.area_unit_label"/></div>
                                     <div class="mb-2"><strong>Preferred Schedule:</strong> <span t-field="drone_request.preferred_date"/> (<span t-field="drone_request.preferred_time" style="text-transform: capitalize;"/>)</div>
                                 </div>
                             </div>
@@ -465,14 +465,14 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                             
                                             <div class="row mb-3">
                                                 <div class="col-sm-6">
-                                                    <div><strong>Actual Sprayed Area:</strong> <span t-field="job.actual_area"/> Acres</div>
-                                                    <div><strong>Spray Quantity:</strong> <span t-field="job.spray_qty"/> L</div>
+                                                    <div><strong>Actual Sprayed Area:</strong> <span t-field="job.actual_area"/> <span t-field="job.area_unit_label"/></div>
+                                                    <div><strong>Spray Quantity:</strong> <span t-field="job.spray_qty"/> <span t-field="job.qty_unit"/></div>
                                                     <div><strong>Operating Window:</strong> <span t-field="job.start_time"/> - <span t-field="job.end_time"/></div>
                                                 </div>
                                                 <div class="col-sm-6">
                                                     <div><strong>Weather:</strong> <span t-field="job.weather"/></div>
-                                                    <div><strong>Temperature:</strong> <span t-field="job.temperature"/> °C</div>
-                                                    <div><strong>Wind Speed:</strong> <span t-field="job.wind_speed"/> km/h</div>
+                                                    <div><strong>Temperature:</strong> <span t-field="job.temperature"/> <span t-field="job.temperature_unit_label"/></div>
+                                                    <div><strong>Wind Speed:</strong> <span t-field="job.wind_speed"/> <span t-field="job.wind_speed_unit_label"/></div>
                                                 </div>
                                             </div>
 

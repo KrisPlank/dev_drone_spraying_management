@@ -17,6 +17,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                 <field name="model"/>
                 <field name="registration_no"/>
                 <field name="tank_capacity"/>
+                <field name="tank_capacity_unit"/>
                 <field name="status" widget="badge" decoration-success="status == 'available'" decoration-info="status == 'scheduled'" decoration-warning="status == 'in_operation'" decoration-danger="status == 'maintenance'" decoration-muted="status == 'out_of_service'"/>
                 <field name="total_flight_hours"/>
                 <field name="hours_until_next_service"/>
@@ -58,12 +59,17 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                     </div>
 
                     <group>
+                        <field name="measurement_system" invisible="1"/>
                         <group string="Specifications">
                             <field name="manufacturer" placeholder="e.g. DJI"/>
                             <field name="model" placeholder="e.g. Agras T40"/>
                             <field name="serial_no" placeholder="e.g. SN123456789"/>
                             <field name="registration_no" placeholder="e.g. REG-2026-XYZ"/>
-                            <field name="tank_capacity"/>
+                            <label for="tank_capacity"/>
+                            <div class="o_row">
+                                <field name="tank_capacity"/>
+                                <field name="tank_capacity_unit" readonly="1" class="oe_inline"/>
+                            </div>
                             <field name="active" invisible="1"/>
                         </group>
                         <group string="Operational Dates &amp; Service">
@@ -149,7 +155,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                             <div class="text-muted small flex-grow-1">
                                 <div><strong>Model:</strong> <field name="manufacturer"/> <field name="model"/></div>
                                 <div><strong>Reg No:</strong> <field name="registration_no"/></div>
-                                <div><strong>Tank Capacity:</strong> <field name="tank_capacity"/> L</div>
+                                <div><strong>Tank Capacity:</strong> <field name="tank_capacity"/> <field name="tank_capacity_unit"/></div>
                             </div>
                             <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
                                 <field name="status" widget="label_selection" options="{'classes': {'available': 'success', 'scheduled': 'info', 'in_operation': 'warning', 'maintenance': 'danger', 'out_of_service': 'muted'}}"/>

@@ -42,7 +42,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                     <td><strong>Field Name / Code:</strong></td>
                                     <td><span t-field="o.field_id.name"/> (<span t-field="o.field_id.code"/>)</td>
                                     <td><strong>Target/Planned Area:</strong></td>
-                                    <td><span t-field="o.planned_area"/> Acres</td>
+                                    <td><span t-field="o.planned_area"/> <span t-field="o.area_unit_label"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -60,7 +60,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                     <td style="width: 25%;"><strong>Assigned Pilot:</strong></td>
                                     <td style="width: 25%;"><span t-field="o.pilot_id.name"/></td>
                                     <td style="width: 25%;"><strong>Actual Area Sprayed:</strong></td>
-                                    <td style="width: 25%;"><span t-field="o.actual_area"/> Acres</td>
+                                    <td style="width: 25%;"><span t-field="o.actual_area"/> <span t-field="o.area_unit_label"/></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Drone Code/Name:</strong></td>
@@ -72,13 +72,16 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                     <td><strong>Scheduled Date:</strong></td>
                                     <td><span t-field="o.scheduled_date" t-options='{"widget": "datetime"}'/></td>
                                     <td><strong>Weather Condition:</strong></td>
-                                    <td><span t-field="o.weather"/>, <span t-field="o.temperature"/> °C</td>
+                                    <td><span t-field="o.weather"/>, <span t-field="o.temperature"/> <span t-field="o.temperature_unit_label"/></td>
                                 </tr>
                                 <tr>
                                     <td><strong>Propeller &amp; Tank:</strong></td>
-                                    <td>Tank Capacity: <span t-field="o.drone_id.tank_capacity"/> L</td>
+                                    <td>
+                                        Tank Capacity: <span t-field="o.drone_id.tank_capacity"/> <span t-field="o.drone_id.tank_capacity_unit"/>
+                                        <br/>Spray Quantity: <span t-field="o.spray_qty"/> <span t-field="o.qty_unit"/>
+                                    </td>
                                     <td><strong>Wind Speed:</strong></td>
-                                    <td><span t-field="o.wind_speed"/> km/h</td>
+                                    <td><span t-field="o.wind_speed"/> <span t-field="o.wind_speed_unit_label"/></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -95,7 +98,10 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 <table class="table table-sm table-borderless">
                                     <tr class="border-bottom">
                                         <td><strong>Rate:</strong></td>
-                                        <td class="text-end">₹<span t-field="o.rate"/></td>
+                                        <td class="text-end">
+                                            ₹<span t-field="o.rate"/>
+                                            <t t-if="o.service_id.price_unit != 'fixed'"> / <span t-field="o.area_unit_label"/></t>
+                                        </td>
                                     </tr>
                                     <tr class="border-bottom">
                                         <td><strong>Base Amount:</strong></td>

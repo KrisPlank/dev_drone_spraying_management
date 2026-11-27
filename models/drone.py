@@ -10,6 +10,8 @@
 
 from odoo import models, fields, api
 
+from .measurement_units import get_measurement_system
+
 class DroneSprayingDrone(models.Model):
     _name = 'drone.spraying.drone'
     _description = 'Spraying Drone'
@@ -21,7 +23,12 @@ class DroneSprayingDrone(models.Model):
     model = fields.Char(string="Model")
     serial_no = fields.Char(string="Serial Number")
     registration_no = fields.Char(string="Registration Number", tracking=True)
-    tank_capacity = fields.Float(string="Tank Capacity (Liters)", tracking=True)
+    tank_capacity = fields.Float(string="Tank Capacity", tracking=True)
+    tank_capacity_unit = fields.Char(string="Tank Capacity Unit", compute="_compute_measurement_units")
+    measurement_system = fields.Selection(
+        [('metric', 'Metric'), ('imperial', 'Imperial')],
+        compute="_compute_measurement_units",
+    )
     status = fields.Selection([
         ('available', 'Available'),
         ('scheduled', 'Scheduled'),
@@ -65,6 +72,12 @@ class DroneSprayingDrone(models.Model):
     job_ids = fields.One2many('drone.spraying.job', 'drone_id', string="Spraying Jobs")
     job_count = fields.Integer(string="Spraying Jobs Count", compute="_compute_counts")
     maintenance_count = fields.Integer(string="Maintenance Count", compute="_compute_counts")
+
+    def _compute_measurement_units(self):
+        system = get_measurement_system(self.env)
+        for rec in self:
+            rec.measurement_system = system
+            rec.tank_capacity_unit = 'L' if system == 'metric' else 'US gal'
 
     @api.depends('job_ids.flight_hours', 'job_ids.state', 'last_maintenance_date', 'service_interval_hours')
     def _compute_flight_hours(self):

@@ -11,6 +11,8 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+from .measurement_units import area_unit_for_system, area_unit_selection, get_measurement_system
+
 class DroneField(models.Model):
     _name = 'drone.field'
     _description = 'Farmer Field'
@@ -20,10 +22,14 @@ class DroneField(models.Model):
     farmer_id = fields.Many2one('drone.farmer', string="Farmer", required=True, ondelete='cascade', tracking=True)
     code = fields.Char(string="Field Code", tracking=True)
     area = fields.Float(string="Area", required=True, default=1.0, tracking=True)
-    area_unit = fields.Selection([
-        ('acre', 'Acre'),
-        ('hectare', 'Hectare')
-    ], string="Area Unit", required=True, default='acre', tracking=True)
+    area_unit = fields.Selection(
+        selection='_selection_area_unit',
+        string="Area Unit",
+        required=True,
+        default=lambda self: area_unit_for_system(get_measurement_system(self.env)),
+        tracking=True,
+    )
+    area_unit_label = fields.Char(string="Area Unit Label", compute="_compute_area_unit_label")
     crop = fields.Char(string="Crop", tracking=True)
     crop_variety = fields.Char(string="Crop Variety")
     crop_stage = fields.Char(string="Crop Stage")
@@ -36,6 +42,16 @@ class DroneField(models.Model):
 
     request_count = fields.Integer(string="Service Requests", compute="_compute_request_count")
     job_count = fields.Integer(string="Spraying Jobs", compute="_compute_job_count")
+
+    @api.depends('area_unit')
+    def _compute_area_unit_label(self):
+        labels = {'acre': 'Acres', 'hectare': 'Hectares'}
+        for rec in self:
+            rec.area_unit_label = labels.get(rec.area_unit, '')
+
+    @api.model
+    def _selection_area_unit(self):
+        return area_unit_selection(self.env)
 
     @api.constrains('area')
     def _check_area(self):

@@ -12,6 +12,8 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+from .measurement_units import get_measurement_system
+
 class DroneSprayingJob(models.Model):
     _name = 'drone.spraying.job'
     _description = 'Drone Spraying Job'
@@ -47,14 +49,23 @@ class DroneSprayingJob(models.Model):
                 rec.flight_hours = rec.flight_hours or 0.0
     
     spray_qty = fields.Float(string="Spray Quantity", tracking=True)
-    qty_unit = fields.Selection([
-        ('liter', 'Liters'),
-        ('kg', 'Kilograms')
-    ], string="Quantity Unit", default='liter')
+    qty_unit = fields.Selection(
+        selection='_selection_qty_unit',
+        string="Quantity Unit",
+        default=lambda self: 'liter' if get_measurement_system(self.env) == 'metric' else 'gallon',
+    )
     
     weather = fields.Char(string="Weather Condition", tracking=True)
-    temperature = fields.Float(string="Temperature (°C)")
-    wind_speed = fields.Float(string="Wind Speed (km/h)")
+    temperature = fields.Float(string="Temperature")
+    wind_speed = fields.Float(string="Wind Speed")
+    measurement_system = fields.Selection(
+        [('metric', 'Metric'), ('imperial', 'Imperial')],
+        compute="_compute_measurement_units",
+    )
+    area_unit_label = fields.Char(string="Area Unit", compute="_compute_measurement_units")
+    rate_unit_label = fields.Char(string="Rate Unit", compute="_compute_measurement_units")
+    temperature_unit_label = fields.Char(string="Temperature Unit", compute="_compute_measurement_units")
+    wind_speed_unit_label = fields.Char(string="Wind Speed Unit", compute="_compute_measurement_units")
     remarks = fields.Text(string="Remarks")
     
     photo_before = fields.Binary(string="Before Photo")
@@ -83,6 +94,22 @@ class DroneSprayingJob(models.Model):
     sale_order_line_id = fields.Many2one('sale.order.line', string="Quoted Service Line", readonly=True, copy=False)
     invoice_count = fields.Integer(string="Invoice Count", compute="_compute_invoice_count")
     manager_approved = fields.Boolean(string="Manager Approved", default=False, copy=False, tracking=True)
+
+    @api.depends('service_id.price_unit')
+    def _compute_measurement_units(self):
+        system = get_measurement_system(self.env)
+        for rec in self:
+            rec.measurement_system = system
+            rec.area_unit_label = 'ha' if system == 'metric' else 'ac'
+            rec.rate_unit_label = '' if rec.service_id.price_unit == 'fixed' else rec.area_unit_label
+            rec.temperature_unit_label = '°C' if system == 'metric' else '°F'
+            rec.wind_speed_unit_label = 'km/h' if system == 'metric' else 'mph'
+
+    @api.model
+    def _selection_qty_unit(self):
+        if get_measurement_system(self.env) == 'metric':
+            return [('liter', 'Liters'), ('kg', 'Kilograms')]
+        return [('gallon', 'US Gallons'), ('lb', 'Pounds')]
 
     @api.depends('rate', 'actual_area', 'planned_area', 'extra_charges', 'discount', 'tax_id', 'service_id.price_unit')
     def _compute_pricing(self):

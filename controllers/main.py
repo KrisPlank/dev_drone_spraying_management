@@ -12,6 +12,8 @@ import datetime
 from odoo import http, fields, _
 from odoo.http import request
 
+from ..models.measurement_units import area_unit_for_system, get_measurement_system
+
 class DroneSprayingDashboardController(http.Controller):
 
     @http.route('/drone_spraying/dashboard_stats', type='json', auth='user')
@@ -171,6 +173,9 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route(['/drone_spraying', '/drone_spraying/home'], type='http', auth='public', website=True)
     def drone_spraying_portal_home(self, **kwargs):
+        measurement_system = get_measurement_system(request.env)
+        area_unit = area_unit_for_system(measurement_system)
+        area_unit_label = 'Hectares' if measurement_system == 'metric' else 'Acres'
         # Fetch active spraying services
         services = request.env['drone.spraying.service'].sudo().search([('active', '=', True)])
         
@@ -181,7 +186,7 @@ class DroneSprayingDashboardController(http.Controller):
         
         # Statistics for the animated home
         jobs_count = request.env['drone.spraying.job'].sudo().search_count([('state', '=', 'completed')])
-        acres_count = sum(request.env['drone.spraying.job'].sudo().search([('state', '=', 'completed')]).mapped('actual_area'))
+        area_count = sum(request.env['drone.spraying.job'].sudo().search([('state', '=', 'completed')]).mapped('actual_area'))
 
         selected_farmer_id = int(kwargs.get('farmer_id', 0))
         selected_field_id = int(kwargs.get('field_id', 0))
@@ -198,10 +203,11 @@ class DroneSprayingDashboardController(http.Controller):
             'drones_count': drones_count,
             'pilots_count': pilots_count,
             'jobs_count': jobs_count,
-            'acres_count': acres_count,
+            'area_count': area_count,
             'selected_farmer_id': selected_farmer_id,
             'selected_field_id': selected_field_id,
             'preselected_fields': preselected_fields,
+            'area_unit_label': area_unit_label,
             'success_msg': kwargs.get('success_msg'),
             'error_msg': kwargs.get('error_msg')
         }
@@ -232,11 +238,12 @@ class DroneSprayingDashboardController(http.Controller):
             new_farmer = request.env['drone.farmer'].sudo().create(farmer_vals)
 
             # Create Field linked to Farmer
+            measurement_system = get_measurement_system(request.env)
             field_vals = {
                 'name': field_name,
                 'farmer_id': new_farmer.id,
                 'area': field_area,
-                'area_unit': 'acre',
+                'area_unit': area_unit_for_system(measurement_system),
                 'crop': crop,
                 'village': village
             }
@@ -250,7 +257,16 @@ class DroneSprayingDashboardController(http.Controller):
     @http.route('/drone_spraying/fields_json', type='json', auth='public')
     def get_fields_by_farmer(self, farmer_id):
         fields_records = request.env['drone.field'].sudo().search([('farmer_id', '=', int(farmer_id)), ('active', '=', True)])
-        return [{'id': f.id, 'name': f.name, 'area': f.area, 'crop': f.crop or ''} for f in fields_records]
+        return [
+            {
+                'id': f.id,
+                'name': f.name,
+                'area': f.area,
+                'area_unit': f.area_unit_label,
+                'crop': f.crop or '',
+            }
+            for f in fields_records
+        ]
 
     @http.route('/drone_spraying/book/submit', type='http', auth='public', methods=['POST'], website=True)
     def submit_drone_booking(self, **post):
@@ -265,6 +281,14 @@ class DroneSprayingDashboardController(http.Controller):
             if not (farmer_id and field_id and service_id and preferred_date):
                 return request.redirect('/drone_spraying?error_msg=Missing+required+fields')
 
+            selected_field = request.env['drone.field'].sudo().search([
+                ('id', '=', field_id),
+                ('farmer_id', '=', farmer_id),
+                ('active', '=', True),
+            ], limit=1)
+            if not selected_field:
+                return request.redirect('/drone_spraying?error_msg=Select+a+valid+field+for+the+farmer')
+
             # Parse date
             pref_date = datetime.datetime.strptime(preferred_date, '%Y-%m-%d').date()
 
@@ -273,6 +297,8 @@ class DroneSprayingDashboardController(http.Controller):
                 'farmer_id': farmer_id,
                 'field_id': field_id,
                 'service_id': service_id,
+                'planned_area': selected_field.area,
+                'crop': selected_field.crop,
                 'preferred_date': pref_date,
                 'preferred_time': preferred_time,
                 'notes': notes,

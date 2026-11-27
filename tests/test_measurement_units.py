@@ -1,0 +1,97 @@
+from odoo.tests import TransactionCase
+
+from ..models.measurement_units import MEASUREMENT_SYSTEM_PARAMETER
+
+
+class TestMeasurementUnits(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.parameters = self.env['ir.config_parameter'].sudo()
+        self.parameters.set_param(MEASUREMENT_SYSTEM_PARAMETER, 'metric')
+
+        farmer = self.env['drone.farmer'].create({'name': 'Unit Test Farmer'})
+        self.field = self.env['drone.field'].create({
+            'name': 'Unit Test Field',
+            'farmer_id': farmer.id,
+            'area': 1.0,
+            'area_unit': 'hectare',
+        })
+        self.service = self.env['drone.spraying.service'].create({
+            'name': 'Unit Test Service',
+            'service_type': 'pesticide',
+            'price': 100.0,
+            'price_unit': 'hectare',
+        })
+        self.request = self.env['drone.spraying.request'].create({
+            'farmer_id': farmer.id,
+            'field_id': self.field.id,
+            'service_id': self.service.id,
+            'planned_area': 1.0,
+        })
+        drone = self.env['drone.spraying.drone'].create({
+            'name': 'Unit Test Drone',
+            'code': 'UNIT-TEST-DRONE',
+            'tank_capacity': 10.0,
+        })
+        pilot = self.env['drone.spraying.pilot'].create({'name': 'Unit Test Pilot'})
+        self.job = self.env['drone.spraying.job'].create({
+            'farmer_id': farmer.id,
+            'field_id': self.field.id,
+            'service_id': self.service.id,
+            'drone_id': drone.id,
+            'pilot_id': pilot.id,
+            'planned_area': 1.0,
+            'actual_area': 1.0,
+            'rate': 100.0,
+            'spray_qty': 10.0,
+            'qty_unit': 'liter',
+            'temperature': 20.0,
+            'wind_speed': 10.0,
+        })
+        self.drone = drone
+        self.settings = self.env['res.config.settings'].create({
+            'measurement_system': 'imperial',
+        })
+
+    def test_switching_units_converts_saved_values_and_rates(self):
+        self.settings.set_values()
+
+        self.field.invalidate_recordset()
+        self.request.invalidate_recordset()
+        self.service.invalidate_recordset()
+        self.job.invalidate_recordset()
+        self.drone.invalidate_recordset()
+
+        self.assertAlmostEqual(self.field.area, 2.47105381467)
+        self.assertEqual(self.field.area_unit, 'acre')
+        self.assertAlmostEqual(self.request.planned_area, 2.47105381467)
+        self.assertAlmostEqual(self.job.actual_area, 2.47105381467)
+        self.assertAlmostEqual(self.job.rate, 40.468564224)
+        self.assertAlmostEqual(self.job.service_amount, 100.0)
+        self.assertAlmostEqual(self.service.price, 40.468564224)
+        self.assertEqual(self.service.price_unit, 'acre')
+        self.assertAlmostEqual(self.job.spray_qty, 2.641720524)
+        self.assertEqual(self.job.qty_unit, 'gallon')
+        self.assertAlmostEqual(self.job.temperature, 68.0)
+        self.assertAlmostEqual(self.job.wind_speed, 6.21371192237)
+        self.assertAlmostEqual(self.drone.tank_capacity, 2.641720524)
+
+        self.settings.measurement_system = 'metric'
+        self.settings.set_values()
+        self.field.invalidate_recordset()
+        self.request.invalidate_recordset()
+        self.service.invalidate_recordset()
+        self.job.invalidate_recordset()
+        self.drone.invalidate_recordset()
+
+        self.assertAlmostEqual(self.field.area, 1.0)
+        self.assertAlmostEqual(self.request.planned_area, 1.0)
+        self.assertAlmostEqual(self.job.actual_area, 1.0)
+        self.assertAlmostEqual(self.job.rate, 100.0)
+        self.assertAlmostEqual(self.job.service_amount, 100.0)
+        self.assertAlmostEqual(self.service.price, 100.0)
+        self.assertEqual(self.job.qty_unit, 'liter')
+        self.assertAlmostEqual(self.job.spray_qty, 10.0)
+        self.assertAlmostEqual(self.job.temperature, 20.0)
+        self.assertAlmostEqual(self.job.wind_speed, 10.0)
+        self.assertAlmostEqual(self.drone.tank_capacity, 10.0)

@@ -12,6 +12,8 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+from .measurement_units import get_measurement_system
+
 class DroneSprayingRequest(models.Model):
     _name = 'drone.spraying.request'
     _description = 'Drone Spraying Request'
@@ -31,6 +33,11 @@ class DroneSprayingRequest(models.Model):
     
     crop = fields.Char(string="Crop", tracking=True)
     planned_area = fields.Float(string="Planned Area", tracking=True)
+    measurement_system = fields.Selection(
+        [('metric', 'Metric'), ('imperial', 'Imperial')],
+        compute="_compute_measurement_units",
+    )
+    area_unit_label = fields.Char(string="Area Unit", compute="_compute_measurement_units")
     
     preferred_date = fields.Date(string="Preferred Date", required=True, default=fields.Date.today, tracking=True)
     preferred_time = fields.Selection([
@@ -61,6 +68,12 @@ class DroneSprayingRequest(models.Model):
     sale_order_id = fields.Many2one('sale.order', string="Quotation", readonly=True, copy=False)
     sale_order_line_id = fields.Many2one('sale.order.line', string="Quoted Service Line", readonly=True, copy=False)
     quote_count = fields.Integer(string="Quotation Count", compute="_compute_quote_count")
+
+    def _compute_measurement_units(self):
+        system = get_measurement_system(self.env)
+        for rec in self:
+            rec.measurement_system = system
+            rec.area_unit_label = 'ha' if system == 'metric' else 'ac'
 
     def _compute_quote_count(self):
         for rec in self:

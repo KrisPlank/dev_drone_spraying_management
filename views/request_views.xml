@@ -18,6 +18,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                 <field name="service_id"/>
                 <field name="crop"/>
                 <field name="planned_area"/>
+                <field name="area_unit_label"/>
                 <field name="preferred_date"/>
                 <field name="preferred_time"/>
                 <field name="pilot_id"/>
@@ -66,7 +67,12 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                             <field name="farmer_id" readonly="state not in ('draft', 'submitted')"/>
                             <field name="field_id" readonly="state not in ('draft', 'submitted')"/>
                             <field name="crop" readonly="state not in ('draft', 'submitted')"/>
-                            <field name="planned_area" readonly="state not in ('draft', 'submitted')"/>
+                            <label for="planned_area"/>
+                            <div class="o_row">
+                                <field name="planned_area" readonly="state not in ('draft', 'submitted')"/>
+                                <field name="area_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
+                            <field name="measurement_system" invisible="1"/>
                         </group>
                         <group string="Planning &amp; Assignment">
                             <field name="request_date" readonly="state not in ('draft', 'submitted')"/>
@@ -119,7 +125,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 <div><strong>Preferred Date:</strong> <field name="preferred_date"/> (<field name="preferred_time"/>)</div>
                             </div>
                             <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
-                                <span class="badge text-bg-info"><field name="planned_area"/> Acres</span>
+                                <span class="badge text-bg-info"><field name="planned_area"/> <field name="area_unit_label"/></span>
                             </div>
                         </div>
                     </t>

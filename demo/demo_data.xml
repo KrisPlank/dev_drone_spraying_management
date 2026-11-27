@@ -99,8 +99,8 @@
             <field name="name">Ram East Wheat Field</field>
             <field name="farmer_id" ref="farmer_1"/>
             <field name="code">FLD-RS-01</field>
-            <field name="area">15.0</field>
-            <field name="area_unit">acre</field>
+            <field name="area">6.0703</field>
+            <field name="area_unit">hectare</field>
             <field name="crop">Wheat</field>
             <field name="crop_variety">Lokwan</field>
             <field name="crop_stage">Vegetative</field>
@@ -115,8 +115,8 @@
             <field name="name">Ram West Mustard Field</field>
             <field name="farmer_id" ref="farmer_1"/>
             <field name="code">FLD-RS-02</field>
-            <field name="area">8.5</field>
-            <field name="area_unit">acre</field>
+            <field name="area">3.4398</field>
+            <field name="area_unit">hectare</field>
             <field name="crop">Mustard</field>
             <field name="crop_variety">Pusa Bold</field>
             <field name="crop_stage">Flowering</field>
@@ -132,8 +132,8 @@
             <field name="name">Vijay South Rice Field</field>
             <field name="farmer_id" ref="farmer_2"/>
             <field name="code">FLD-VP-01</field>
-            <field name="area">22.0</field>
-            <field name="area_unit">acre</field>
+            <field name="area">8.9031</field>
+            <field name="area_unit">hectare</field>
             <field name="crop">Rice</field>
             <field name="crop_variety">Basmati 370</field>
             <field name="crop_stage">Tillering</field>
@@ -149,8 +149,8 @@
             <field name="name">Pesticide Spraying</field>
             <field name="service_type">pesticide</field>
             <field name="description">Standard pesticide application for controlling insects and common crop pests.</field>
-            <field name="price">15.0</field>
-            <field name="price_unit">acre</field>
+            <field name="price">37.0658</field>
+            <field name="price_unit">hectare</field>
             <field name="active">True</field>
         </record>
 
@@ -158,8 +158,8 @@
             <field name="name">Liquid Fertilizer Spraying</field>
             <field name="service_type">fertilizer</field>
             <field name="description">High-efficiency micronutrient and urea liquid spraying to boost growth.</field>
-            <field name="price">20.0</field>
-            <field name="price_unit">acre</field>
+            <field name="price">49.4211</field>
+            <field name="price_unit">hectare</field>
             <field name="active">True</field>
         </record>
 
@@ -167,8 +167,8 @@
             <field name="name">Fungicide Spraying</field>
             <field name="service_type">fungicide</field>
             <field name="description">Targeted fungicide treatment to prevent fungal infections and crop diseases.</field>
-            <field name="price">18.0</field>
-            <field name="price_unit">acre</field>
+            <field name="price">44.4789</field>
+            <field name="price_unit">hectare</field>
             <field name="active">True</field>
         </record>
 

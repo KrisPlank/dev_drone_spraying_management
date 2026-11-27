@@ -19,6 +19,7 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                 <field name="drone_id"/>
                 <field name="pilot_id"/>
                 <field name="planned_area"/>
+                <field name="area_unit_label"/>
                 <field name="actual_area"/>
                 <field name="total_amount"/>
                 <field name="state" widget="badge"/>
@@ -79,13 +80,26 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                         <group string="SPRAYING">
                             <field name="service_id" readonly="state in ('completed', 'cancelled')"/>
                             <field name="crop" readonly="state in ('completed', 'cancelled')"/>
-                            <field name="planned_area" readonly="state in ('completed', 'cancelled')"/>
-                            <field name="actual_area" readonly="state in ('completed', 'cancelled')"/>
-                            <field name="rate" readonly="state in ('completed', 'cancelled')"/>
+                            <label for="planned_area"/>
+                            <div class="o_row">
+                                <field name="planned_area" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="area_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
+                            <label for="actual_area"/>
+                            <div class="o_row">
+                                <field name="actual_area" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="area_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
+                            <label for="rate"/>
+                            <div class="o_row">
+                                <field name="rate" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="rate_unit_label" readonly="1" class="oe_inline" invisible="not rate_unit_label"/>
+                            </div>
                             <field name="tax_id" options="{'no_create': True}" readonly="state in ('completed', 'cancelled')"/>
                             <field name="extra_charges" readonly="state in ('completed', 'cancelled')"/>
                             <field name="discount" readonly="state in ('completed', 'cancelled')"/>
                             <field name="currency_id" invisible="1"/>
+                            <field name="measurement_system" invisible="1"/>
                             <field name="service_amount" string="Service Amount"/>
                             <field name="tax_amount" string="Tax Amount"/>
                             <field name="total_amount" string="Total Amount" class="oe_subtotal_footer_separator"/>
@@ -109,8 +123,16 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 <field name="qty_unit" class="oe_inline" readonly="state in ('completed', 'cancelled')"/>
                             </div>
                             <field name="weather" readonly="state in ('completed', 'cancelled')"/>
-                            <field name="temperature" readonly="state in ('completed', 'cancelled')"/>
-                            <field name="wind_speed" readonly="state in ('completed', 'cancelled')"/>
+                            <label for="temperature"/>
+                            <div class="o_row">
+                                <field name="temperature" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="temperature_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
+                            <label for="wind_speed"/>
+                            <div class="o_row">
+                                <field name="wind_speed" readonly="state in ('completed', 'cancelled')"/>
+                                <field name="wind_speed_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
                         </group>
                     </group>
 
