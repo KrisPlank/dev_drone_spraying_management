@@ -11,6 +11,7 @@
 from . import farmer
 from . import field
 from . import service
+from . import invoice_line
 from . import drone
 from . import pilot
 from . import request

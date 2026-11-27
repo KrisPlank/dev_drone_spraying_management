@@ -13,7 +13,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
 from .measurement_units import (
-    application_rate_unit_for_system,
+    application_rate_unit_label_for_system,
     get_measurement_system,
 )
 
@@ -37,7 +37,7 @@ class DroneSprayingRequest(models.Model):
     crop = fields.Char(string="Crop", tracking=True)
     planned_area = fields.Float(string="Planned Area", tracking=True)
     requested_application_rate = fields.Float(
-        string="Requested Application Rate", tracking=True,
+        string="Requested GPA", tracking=True,
     )
     measurement_system = fields.Selection(
         [('metric', 'Metric'), ('imperial', 'Imperial')],
@@ -83,10 +83,7 @@ class DroneSprayingRequest(models.Model):
         for rec in self:
             rec.measurement_system = system
             rec.area_unit_label = 'ha' if system == 'metric' else 'ac'
-            rec.application_rate_unit_label = (
-                'L/ha' if application_rate_unit_for_system(system) == 'liter_per_hectare'
-                else 'US gal/ac'
-            )
+            rec.application_rate_unit_label = application_rate_unit_label_for_system(system)
 
     def _compute_quote_count(self):
         for rec in self:
@@ -223,7 +220,7 @@ class DroneSprayingRequest(models.Model):
             lambda tax: tax.company_id == self.env.company
         )
         line_vals = {
-            'name': _("%s - %s") % (self.service_id.name, self.field_id.name),
+            'name': self._get_quote_line_description(),
             'product_id': product.id,
             'product_uom_id': product.uom_id.id,
             'product_uom_qty': quantity,
@@ -242,6 +239,15 @@ class DroneSprayingRequest(models.Model):
             'sale_order_line_id': order.order_line[:1].id,
         })
         return self._get_quote_action()
+
+    def _get_quote_line_description(self):
+        self.ensure_one()
+        description = _("%s - %s") % (self.service_id.name, self.field_id.name)
+        if self.service_id.price_unit != 'fixed':
+            rate = f"{self.requested_application_rate:g}"
+            unit = self.application_rate_unit_label.lower().replace(' ', '')
+            description = _("%s - @%s%s") % (description, rate, unit)
+        return description
 
     def _get_quote_action(self):
         self.ensure_one()

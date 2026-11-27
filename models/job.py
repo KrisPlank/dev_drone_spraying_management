@@ -340,12 +340,16 @@ class DroneSprayingJob(models.Model):
         service_line = self.sale_order_line_id
         quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.actual_area
         service_line_values = {'product_uom_qty': quantity}
-        if self.request_id and self.service_id.price_unit != 'fixed':
-            self.rate = self.service_id.get_pricing_rate(
-                self.actual_area,
-                self.request_id.requested_application_rate,
+        if self.request_id:
+            service_line_values['name'] = (
+                self.request_id._get_quote_line_description()
             )
-            service_line_values['price_unit'] = self.rate
+            if self.service_id.price_unit != 'fixed':
+                self.rate = self.service_id.get_pricing_rate(
+                    self.actual_area,
+                    self.request_id.requested_application_rate,
+                )
+                service_line_values['price_unit'] = self.rate
         if service_line.qty_delivered_method == 'manual':
             service_line_values['qty_delivered'] = quantity
         service_line.write(service_line_values)

@@ -208,3 +208,7 @@ class TestMeasurementUnits(TransactionCase):
         self.assertAlmostEqual(line.product_uom_qty, 2.0)
         self.assertAlmostEqual(line.price_unit, 125.0)
         self.assertAlmostEqual(line.price_subtotal, 250.0)
+        self.assertEqual(
+            line.name,
+            'Unit Test Service - Unit Test Field - @40l/ha',
+        )

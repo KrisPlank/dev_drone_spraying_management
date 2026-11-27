@@ -54,6 +54,10 @@ def application_rate_unit_for_system(system):
     return 'liter_per_hectare' if system == 'metric' else 'gallon_per_acre'
 
 
+def application_rate_unit_label_for_system(system):
+    return 'L/ha' if system == 'metric' else 'GPA'
+
+
 def area_unit_selection(env):
     unit = area_unit_for_system(get_measurement_system(env))
     return [(unit, 'Hectares' if unit == 'hectare' else 'Acres')]
