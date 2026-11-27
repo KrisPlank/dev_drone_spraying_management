@@ -10,7 +10,7 @@
 
 {
     'name': 'Drone Spraying Service Management for Odoo | Agriculture Drone Fleet and Pilot Scheduling',
-    'version': '19.0.1.2.0',
+    'version': '19.0.1.3.0',
     'sequence': 1,
     'category': 'Services',
     'summary': 'Drone Spraying Service Management Drone Spraying Management Agriculture Drone Spraying Agricultural Drone Service Management Drone Spraying Software Crop Spraying Management Pesticide Spraying Service Drone Service Booking Drone Fleet Management Drone Pilot Management Spraying Job Scheduling Farm Spraying Service Crop Protection Service Management Drone Maintenance Log Farmer and Field Management Spray Job Invoicing Drone Booking Portal UAV Spraying Management Precision Agriculture Drone Agri Drone Operations',
@@ -24,7 +24,7 @@ Take bookings on your site, with new farmers registering and adding their first 
 Let farmers follow a request by its number and see the stage, the assigned drone and pilot.
 Keep farmer records with village and address, and a contact created for invoicing.
 Record each field with its area, crop, growth stage and map coordinates.
-Price every service per acre, per hectare or as one fixed charge for the job.
+Set a base service rate, per-area price breaks, application-rate increases and a minimum line total; fixed-price services remain available.
 Choose metric or imperial measurements in Settings; existing operational measurements and area-based rates convert with the selection.
 Hold each drone with its model, serial, tank capacity and paperwork expiry dates.
 Count flying hours and show how many remain before the next service.

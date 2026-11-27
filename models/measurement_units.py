@@ -27,6 +27,13 @@ SPEED_FACTORS = {
     ('mph', 'km/h'): 1.609344,
 }
 
+APPLICATION_RATE_FACTORS = {
+    ('liter_per_hectare', 'gallon_per_acre'):
+        VOLUME_FACTORS[('liter', 'gallon')] / AREA_FACTORS[('hectare', 'acre')],
+    ('gallon_per_acre', 'liter_per_hectare'):
+        VOLUME_FACTORS[('gallon', 'liter')] / AREA_FACTORS[('acre', 'hectare')],
+}
+
 
 def get_measurement_system(env):
     return env['ir.config_parameter'].sudo().get_param(
@@ -41,6 +48,10 @@ def get_boolean_parameter(env, key, default=True):
 
 def area_unit_for_system(system):
     return AREA_UNITS[system]
+
+
+def application_rate_unit_for_system(system):
+    return 'liter_per_hectare' if system == 'metric' else 'gallon_per_acre'
 
 
 def area_unit_selection(env):

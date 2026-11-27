@@ -2,6 +2,7 @@ from odoo.tests import TransactionCase
 from odoo.exceptions import ValidationError
 
 from ..models.measurement_units import (
+    APPLICATION_RATE_FACTORS,
     REQUIRE_AFTER_PHOTO_PARAMETER,
     MEASUREMENT_SYSTEM_PARAMETER,
     REQUIRE_BEFORE_PHOTO_PARAMETER,
@@ -28,12 +29,23 @@ class TestMeasurementUnits(TransactionCase):
             'service_type': 'pesticide',
             'price': 100.0,
             'price_unit': 'hectare',
+            'application_rate_threshold': 20.0,
+            'application_rate_interval': 10.0,
+            'application_rate_price_jump': 5.0,
+        })
+        self.price_break = self.env[
+            'drone.spraying.service.price.break'
+        ].create({
+            'service_id': self.service.id,
+            'minimum_area': 2.0,
+            'price': 80.0,
         })
         self.request = self.env['drone.spraying.request'].create({
             'farmer_id': farmer.id,
             'field_id': self.field.id,
             'service_id': self.service.id,
             'planned_area': 1.0,
+            'requested_application_rate': 10.0,
         })
         drone = self.env['drone.spraying.drone'].create({
             'name': 'Unit Test Drone',
@@ -77,6 +89,28 @@ class TestMeasurementUnits(TransactionCase):
         self.assertAlmostEqual(self.job.service_amount, 100.0)
         self.assertAlmostEqual(self.service.price, 40.468564224)
         self.assertEqual(self.service.price_unit, 'acre')
+        application_rate_factor = APPLICATION_RATE_FACTORS[
+            ('liter_per_hectare', 'gallon_per_acre')
+        ]
+        price_factor = 0.40468564224
+        self.assertAlmostEqual(
+            self.request.requested_application_rate,
+            10.0 * application_rate_factor,
+        )
+        self.assertAlmostEqual(
+            self.service.application_rate_threshold,
+            20.0 * application_rate_factor,
+        )
+        self.assertAlmostEqual(
+            self.service.application_rate_interval,
+            10.0 * application_rate_factor,
+        )
+        self.assertAlmostEqual(
+            self.service.application_rate_price_jump,
+            5.0 * price_factor,
+        )
+        self.assertAlmostEqual(self.price_break.minimum_area, 2.0 * 2.47105381467)
+        self.assertAlmostEqual(self.price_break.price, 80.0 * price_factor)
         self.assertAlmostEqual(self.job.spray_qty, 2.641720524)
         self.assertEqual(self.job.qty_unit, 'gallon')
         self.assertAlmostEqual(self.job.temperature, 68.0)
@@ -97,6 +131,12 @@ class TestMeasurementUnits(TransactionCase):
         self.assertAlmostEqual(self.job.rate, 100.0)
         self.assertAlmostEqual(self.job.service_amount, 100.0)
         self.assertAlmostEqual(self.service.price, 100.0)
+        self.assertAlmostEqual(self.request.requested_application_rate, 10.0)
+        self.assertAlmostEqual(self.service.application_rate_threshold, 20.0)
+        self.assertAlmostEqual(self.service.application_rate_interval, 10.0)
+        self.assertAlmostEqual(self.service.application_rate_price_jump, 5.0)
+        self.assertAlmostEqual(self.price_break.minimum_area, 2.0)
+        self.assertAlmostEqual(self.price_break.price, 80.0)
         self.assertEqual(self.job.qty_unit, 'liter')
         self.assertAlmostEqual(self.job.spray_qty, 10.0)
         self.assertAlmostEqual(self.job.temperature, 20.0)
@@ -143,3 +183,28 @@ class TestMeasurementUnits(TransactionCase):
 
         self.job.action_complete()
         self.assertEqual(self.job.state, 'completed')
+
+    def test_quote_uses_area_break_gpa_steps_and_minimum_line_total(self):
+        product_template = self.env['product.template'].create({
+            'name': 'Unit Test Spraying Product',
+            'type': 'service',
+            'sale_ok': True,
+        })
+        product = product_template.product_variant_id
+        self.service.product_id = product
+        self.service.minimum_line_total = 250.0
+        self.request.write({
+            'state': 'submitted',
+            'planned_area': 2.0,
+            'requested_application_rate': 40.0,
+        })
+
+        self.assertEqual(self.service.get_pricing_rate(2.0, 39.0), 85.0)
+        self.assertEqual(self.service.get_pricing_rate(2.0, 40.0), 125.0)
+
+        self.request.action_create_quote()
+        line = self.request.sale_order_line_id
+        self.assertEqual(line.product_id, product)
+        self.assertAlmostEqual(line.product_uom_qty, 2.0)
+        self.assertAlmostEqual(line.price_unit, 125.0)
+        self.assertAlmostEqual(line.price_subtotal, 250.0)

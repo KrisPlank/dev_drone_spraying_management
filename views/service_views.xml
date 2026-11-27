@@ -51,6 +51,28 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                         </group>
                     </group>
 
+                    <group string="Area and Application-Rate Pricing"
+                           invisible="price_unit == 'fixed'">
+                        <group>
+                            <field name="minimum_line_total"/>
+                            <field name="area_unit_label" readonly="1"/>
+                            <field name="application_rate_unit_label" readonly="1"/>
+                        </group>
+                        <group string="Application-Rate Adjustment">
+                            <field name="application_rate_threshold"/>
+                            <field name="application_rate_interval"/>
+                            <field name="application_rate_price_jump"/>
+                        </group>
+                        <group string="Area Price Breaks" colspan="2">
+                            <field name="price_break_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="minimum_area"/>
+                                    <field name="price"/>
+                                </list>
+                            </field>
+                        </group>
+                    </group>
+
                     <group string="Description">
                         <field name="description" placeholder="Describe the service, chemical requirements, dosage rates..." nolabel="1" colspan="2"/>
                     </group>

@@ -1,6 +1,7 @@
 from odoo import fields, models
 
 from .measurement_units import (
+    APPLICATION_RATE_FACTORS,
     AREA_FACTORS,
     MASS_FACTORS,
     MEASUREMENT_SYSTEM_PARAMETER,
@@ -8,6 +9,7 @@ from .measurement_units import (
     REQUIRE_BEFORE_PHOTO_PARAMETER,
     SPEED_FACTORS,
     VOLUME_FACTORS,
+    application_rate_unit_for_system,
     area_unit_for_system,
     convert_area,
     convert_temperature,
@@ -64,6 +66,11 @@ class ResConfigSettings(models.TransientModel):
         old_area_unit = area_unit_for_system(old_system)
         new_area_unit = area_unit_for_system(new_system)
         area_factor = AREA_FACTORS[(old_area_unit, new_area_unit)]
+        old_rate_unit = application_rate_unit_for_system(old_system)
+        new_rate_unit = application_rate_unit_for_system(new_system)
+        application_rate_factor = APPLICATION_RATE_FACTORS[
+            (old_rate_unit, new_rate_unit)
+        ]
         context = {'tracking_disable': True}
 
         fields_to_convert = self.env['drone.field'].sudo().with_context(
@@ -82,6 +89,8 @@ class ResConfigSettings(models.TransientModel):
         for request_record in requests:
             request_record.write({
                 'planned_area': request_record.planned_area * area_factor,
+                'requested_application_rate':
+                    request_record.requested_application_rate * application_rate_factor,
             })
 
         jobs = self.env['drone.spraying.job'].sudo().with_context(
@@ -178,18 +187,37 @@ class ResConfigSettings(models.TransientModel):
             )
 
         self._convert_open_quotation_lines(old_area_unit, new_area_unit)
-        self._convert_service_rates(old_area_unit, new_area_unit)
+        self._convert_service_rates(
+            old_area_unit, new_area_unit, application_rate_factor
+        )
 
-    def _convert_service_rates(self, old_area_unit, new_area_unit):
+    def _convert_service_rates(
+        self, old_area_unit, new_area_unit, application_rate_factor
+    ):
+        area_factor = AREA_FACTORS[(old_area_unit, new_area_unit)]
+        price_factor = convert_area(1.0, new_area_unit, old_area_unit)
         services = self.env['drone.spraying.service'].sudo().with_context(
             active_test=False, tracking_disable=True
         ).search([('price_unit', '!=', 'fixed')])
         for service in services:
             service.write({
-                'price': service.price * convert_area(
-                    1.0, new_area_unit, old_area_unit
-                ),
+                'price': service.price * price_factor,
+                'application_rate_threshold':
+                    service.application_rate_threshold * application_rate_factor,
+                'application_rate_interval':
+                    service.application_rate_interval * application_rate_factor,
+                'application_rate_price_jump':
+                    service.application_rate_price_jump * price_factor,
                 'price_unit': new_area_unit,
+            })
+
+        price_breaks = self.env[
+            'drone.spraying.service.price.break'
+        ].sudo().search([])
+        for price_break in price_breaks:
+            price_break.write({
+                'minimum_area': price_break.minimum_area * area_factor,
+                'price': price_break.price * price_factor,
             })
 
     def _convert_open_quotation_lines(self, old_area_unit, new_area_unit):

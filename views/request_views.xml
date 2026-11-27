@@ -72,6 +72,13 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                                 <field name="planned_area" readonly="state not in ('draft', 'submitted')"/>
                                 <field name="area_unit_label" readonly="1" class="oe_inline"/>
                             </div>
+                            <label for="requested_application_rate"/>
+                            <div class="o_row">
+                                <field name="requested_application_rate"
+                                       readonly="state not in ('draft', 'submitted')"
+                                       required="service_id and service_id.price_unit != 'fixed'"/>
+                                <field name="application_rate_unit_label" readonly="1" class="oe_inline"/>
+                            </div>
                             <field name="measurement_system" invisible="1"/>
                         </group>
                         <group string="Planning &amp; Assignment">

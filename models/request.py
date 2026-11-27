@@ -12,7 +12,10 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
-from .measurement_units import get_measurement_system
+from .measurement_units import (
+    application_rate_unit_for_system,
+    get_measurement_system,
+)
 
 class DroneSprayingRequest(models.Model):
     _name = 'drone.spraying.request'
@@ -33,11 +36,17 @@ class DroneSprayingRequest(models.Model):
     
     crop = fields.Char(string="Crop", tracking=True)
     planned_area = fields.Float(string="Planned Area", tracking=True)
+    requested_application_rate = fields.Float(
+        string="Requested Application Rate", tracking=True,
+    )
     measurement_system = fields.Selection(
         [('metric', 'Metric'), ('imperial', 'Imperial')],
         compute="_compute_measurement_units",
     )
     area_unit_label = fields.Char(string="Area Unit", compute="_compute_measurement_units")
+    application_rate_unit_label = fields.Char(
+        string="Application Rate Unit", compute="_compute_measurement_units",
+    )
     
     preferred_date = fields.Date(string="Preferred Date", required=True, default=fields.Date.today, tracking=True)
     preferred_time = fields.Selection([
@@ -74,6 +83,10 @@ class DroneSprayingRequest(models.Model):
         for rec in self:
             rec.measurement_system = system
             rec.area_unit_label = 'ha' if system == 'metric' else 'ac'
+            rec.application_rate_unit_label = (
+                'L/ha' if application_rate_unit_for_system(system) == 'liter_per_hectare'
+                else 'US gal/ac'
+            )
 
     def _compute_quote_count(self):
         for rec in self:
@@ -189,9 +202,23 @@ class DroneSprayingRequest(models.Model):
             raise ValidationError(_("Please configure a Sales Product on the selected spraying service."))
         if self.service_id.price_unit != 'fixed' and self.planned_area <= 0:
             raise ValidationError(_("Enter a planned area greater than zero before creating a quotation."))
+        if (
+            self.service_id.price_unit != 'fixed'
+            and self.requested_application_rate <= 0
+        ):
+            raise ValidationError(
+                _("Enter a requested application rate greater than zero before creating a quotation.")
+            )
 
         product = self.service_id.product_id
         quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.planned_area
+        unit_price = (
+            self.service_id.price
+            if self.service_id.price_unit == 'fixed'
+            else self.service_id.get_pricing_rate(
+                self.planned_area, self.requested_application_rate
+            )
+        )
         taxes = self.tax_id or product.taxes_id.filtered(
             lambda tax: tax.company_id == self.env.company
         )
@@ -200,7 +227,7 @@ class DroneSprayingRequest(models.Model):
             'product_id': product.id,
             'product_uom_id': product.uom_id.id,
             'product_uom_qty': quantity,
-            'price_unit': self.service_id.price,
+            'price_unit': unit_price,
         }
         if taxes:
             line_vals['tax_ids'] = [(6, 0, taxes.ids)]
