@@ -4,6 +4,8 @@ from .measurement_units import (
     AREA_FACTORS,
     MASS_FACTORS,
     MEASUREMENT_SYSTEM_PARAMETER,
+    REQUIRE_AFTER_PHOTO_PARAMETER,
+    REQUIRE_BEFORE_PHOTO_PARAMETER,
     SPEED_FACTORS,
     VOLUME_FACTORS,
     area_unit_for_system,
@@ -21,6 +23,16 @@ class ResConfigSettings(models.TransientModel):
         string="Measurement System",
         default='metric',
         config_parameter=MEASUREMENT_SYSTEM_PARAMETER,
+    )
+    require_before_photo = fields.Boolean(
+        string="Require Before Photo",
+        default=True,
+        config_parameter=REQUIRE_BEFORE_PHOTO_PARAMETER,
+    )
+    require_after_photo = fields.Boolean(
+        string="Require After Photo",
+        default=True,
+        config_parameter=REQUIRE_AFTER_PHOTO_PARAMETER,
     )
 
     def set_values(self):

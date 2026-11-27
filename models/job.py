@@ -12,7 +12,12 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
-from .measurement_units import get_measurement_system
+from .measurement_units import (
+    REQUIRE_AFTER_PHOTO_PARAMETER,
+    REQUIRE_BEFORE_PHOTO_PARAMETER,
+    get_boolean_parameter,
+    get_measurement_system,
+)
 
 class DroneSprayingJob(models.Model):
     _name = 'drone.spraying.job'
@@ -281,8 +286,11 @@ class DroneSprayingJob(models.Model):
             rec.pilot_id.status = 'scheduled'
 
     def action_start(self):
+        require_before_photo = get_boolean_parameter(
+            self.env, REQUIRE_BEFORE_PHOTO_PARAMETER
+        )
         for rec in self:
-            if not rec.photo_before:
+            if require_before_photo and not rec.photo_before:
                 raise ValidationError(_("Please upload the 'Before Photo' before starting the job '%s'.") % rec.name)
             rec.state = 'in_progress'
             rec.start_time = fields.Datetime.now()
@@ -290,10 +298,13 @@ class DroneSprayingJob(models.Model):
             rec.pilot_id.status = 'on_duty'
 
     def action_complete(self):
+        require_after_photo = get_boolean_parameter(
+            self.env, REQUIRE_AFTER_PHOTO_PARAMETER
+        )
         for rec in self:
             if not rec.actual_area or rec.actual_area <= 0.0:
                 raise ValidationError(_("Actual Area must be entered and greater than 0 before completing the job."))
-            if not rec.photo_after:
+            if require_after_photo and not rec.photo_after:
                 raise ValidationError(_("Please upload the 'After Photo' before completing the job '%s'.") % rec.name)
             rec.state = 'completed'
             rec.end_time = fields.Datetime.now()

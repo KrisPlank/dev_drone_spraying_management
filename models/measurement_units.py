@@ -1,4 +1,6 @@
 MEASUREMENT_SYSTEM_PARAMETER = 'dev_drone_spraying_management.measurement_system'
+REQUIRE_BEFORE_PHOTO_PARAMETER = 'dev_drone_spraying_management.require_before_photo'
+REQUIRE_AFTER_PHOTO_PARAMETER = 'dev_drone_spraying_management.require_after_photo'
 
 AREA_UNITS = {
     'metric': 'hectare',
@@ -30,6 +32,11 @@ def get_measurement_system(env):
     return env['ir.config_parameter'].sudo().get_param(
         MEASUREMENT_SYSTEM_PARAMETER, 'metric'
     )
+
+
+def get_boolean_parameter(env, key, default=True):
+    value = env['ir.config_parameter'].sudo().get_param(key, str(default))
+    return str(value).strip().lower() not in ('false', '0', 'no', 'off', '')
 
 
 def area_unit_for_system(system):

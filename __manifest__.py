@@ -10,7 +10,7 @@
 
 {
     'name': 'Drone Spraying Service Management for Odoo | Agriculture Drone Fleet and Pilot Scheduling',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'sequence': 1,
     'category': 'Services',
     'summary': 'Drone Spraying Service Management Drone Spraying Management Agriculture Drone Spraying Agricultural Drone Service Management Drone Spraying Software Crop Spraying Management Pesticide Spraying Service Drone Service Booking Drone Fleet Management Drone Pilot Management Spraying Job Scheduling Farm Spraying Service Crop Protection Service Management Drone Maintenance Log Farmer and Field Management Spray Job Invoicing Drone Booking Portal UAV Spraying Management Precision Agriculture Drone Agri Drone Operations',
@@ -30,7 +30,7 @@ Hold each drone with its model, serial, tank capacity and paperwork expiry dates
 Count flying hours and show how many remain before the next service.
 Flag a pilot certificate as valid, expiring soon or expired, and stand down lapsed pilots.
 Refuse a drone or pilot booked twice inside a two hour window.
-Require before and after photos, then invoice the farmer once the job is done.
+Choose whether before and after photos are required when starting and completing jobs, then invoice the farmer once the job is done.
 
 Set up your services and rates, add the drones and pilots, then open the booking page. A new farmer registers online, picks a field and asks for a morning or afternoon slot.
 

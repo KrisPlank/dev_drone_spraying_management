@@ -16,6 +16,16 @@
                             <field name="measurement_system"/>
                         </setting>
                     </block>
+                    <block title="Job Requirements" name="job_requirements">
+                        <setting string="Require Before Photo"
+                                 help="Require a crop photo before a spraying job can be started.">
+                            <field name="require_before_photo"/>
+                        </setting>
+                        <setting string="Require After Photo"
+                                 help="Require a crop photo before a spraying job can be completed.">
+                            <field name="require_after_photo"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

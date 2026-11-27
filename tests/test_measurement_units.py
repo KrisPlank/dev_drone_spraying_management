@@ -1,6 +1,11 @@
 from odoo.tests import TransactionCase
+from odoo.exceptions import ValidationError
 
-from ..models.measurement_units import MEASUREMENT_SYSTEM_PARAMETER
+from ..models.measurement_units import (
+    REQUIRE_AFTER_PHOTO_PARAMETER,
+    MEASUREMENT_SYSTEM_PARAMETER,
+    REQUIRE_BEFORE_PHOTO_PARAMETER,
+)
 
 
 class TestMeasurementUnits(TransactionCase):
@@ -8,6 +13,8 @@ class TestMeasurementUnits(TransactionCase):
         super().setUp()
         self.parameters = self.env['ir.config_parameter'].sudo()
         self.parameters.set_param(MEASUREMENT_SYSTEM_PARAMETER, 'metric')
+        self.parameters.set_param(REQUIRE_BEFORE_PHOTO_PARAMETER, 'True')
+        self.parameters.set_param(REQUIRE_AFTER_PHOTO_PARAMETER, 'True')
 
         farmer = self.env['drone.farmer'].create({'name': 'Unit Test Farmer'})
         self.field = self.env['drone.field'].create({
@@ -95,3 +102,19 @@ class TestMeasurementUnits(TransactionCase):
         self.assertAlmostEqual(self.job.temperature, 20.0)
         self.assertAlmostEqual(self.job.wind_speed, 10.0)
         self.assertAlmostEqual(self.drone.tank_capacity, 10.0)
+
+    def test_photo_requirements_can_be_disabled_independently(self):
+        self.job.state = 'scheduled'
+        with self.assertRaises(ValidationError):
+            self.job.action_start()
+
+        self.parameters.set_param(REQUIRE_BEFORE_PHOTO_PARAMETER, 'False')
+        self.job.action_start()
+        self.assertEqual(self.job.state, 'in_progress')
+
+        with self.assertRaises(ValidationError):
+            self.job.action_complete()
+
+        self.parameters.set_param(REQUIRE_AFTER_PHOTO_PARAMETER, 'False')
+        self.job.action_complete()
+        self.assertEqual(self.job.state, 'completed')
