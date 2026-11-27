@@ -10,7 +10,7 @@
 
 {
     'name': 'Drone Spraying Service Management for Odoo | Agriculture Drone Fleet and Pilot Scheduling',
-    'version': '19.0.1.4.1',
+    'version': '19.0.1.4.2',
     'sequence': 1,
     'category': 'Services',
     'summary': 'Drone Spraying Service Management Drone Spraying Management Agriculture Drone Spraying Agricultural Drone Service Management Drone Spraying Software Crop Spraying Management Pesticide Spraying Service Drone Service Booking Drone Fleet Management Drone Pilot Management Spraying Job Scheduling Farm Spraying Service Crop Protection Service Management Drone Maintenance Log Farmer and Field Management Spray Job Invoicing Drone Booking Portal UAV Spraying Management Precision Agriculture Drone Agri Drone Operations',
