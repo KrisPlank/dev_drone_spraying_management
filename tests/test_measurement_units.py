@@ -108,13 +108,38 @@ class TestMeasurementUnits(TransactionCase):
         with self.assertRaises(ValidationError):
             self.job.action_start()
 
-        self.parameters.set_param(REQUIRE_BEFORE_PHOTO_PARAMETER, 'False')
+        settings = self.env['res.config.settings'].create({
+            'require_before_photo': False,
+            'require_after_photo': True,
+        })
+        settings.set_values()
+        self.assertEqual(
+            self.parameters.get_param(REQUIRE_BEFORE_PHOTO_PARAMETER), 'False'
+        )
+        self.assertEqual(
+            self.parameters.get_param(REQUIRE_AFTER_PHOTO_PARAMETER), 'True'
+        )
+
+        fresh_settings = self.env['res.config.settings'].create({})
+        self.assertFalse(fresh_settings.require_before_photo)
+        self.assertTrue(fresh_settings.require_after_photo)
+
         self.job.action_start()
         self.assertEqual(self.job.state, 'in_progress')
 
         with self.assertRaises(ValidationError):
             self.job.action_complete()
 
-        self.parameters.set_param(REQUIRE_AFTER_PHOTO_PARAMETER, 'False')
+        settings = self.env['res.config.settings'].create({
+            'require_before_photo': False,
+            'require_after_photo': False,
+        })
+        settings.set_values()
+        self.assertEqual(
+            self.parameters.get_param(REQUIRE_AFTER_PHOTO_PARAMETER), 'False'
+        )
+        fresh_settings = self.env['res.config.settings'].create({})
+        self.assertFalse(fresh_settings.require_after_photo)
+
         self.job.action_complete()
         self.assertEqual(self.job.state, 'completed')

@@ -11,6 +11,7 @@ from .measurement_units import (
     area_unit_for_system,
     convert_area,
     convert_temperature,
+    get_boolean_parameter,
     get_measurement_system,
 )
 
@@ -27,18 +28,35 @@ class ResConfigSettings(models.TransientModel):
     require_before_photo = fields.Boolean(
         string="Require Before Photo",
         default=True,
-        config_parameter=REQUIRE_BEFORE_PHOTO_PARAMETER,
     )
     require_after_photo = fields.Boolean(
         string="Require After Photo",
         default=True,
-        config_parameter=REQUIRE_AFTER_PHOTO_PARAMETER,
     )
+
+    def get_values(self):
+        values = super().get_values()
+        values.update({
+            'require_before_photo': get_boolean_parameter(
+                self.env, REQUIRE_BEFORE_PHOTO_PARAMETER
+            ),
+            'require_after_photo': get_boolean_parameter(
+                self.env, REQUIRE_AFTER_PHOTO_PARAMETER
+            ),
+        })
+        return values
 
     def set_values(self):
         self.ensure_one()
         old_system = get_measurement_system(self.env)
         super().set_values()
+        parameters = self.env['ir.config_parameter'].sudo()
+        parameters.set_param(
+            REQUIRE_BEFORE_PHOTO_PARAMETER, str(self.require_before_photo)
+        )
+        parameters.set_param(
+            REQUIRE_AFTER_PHOTO_PARAMETER, str(self.require_after_photo)
+        )
         if old_system != self.measurement_system:
             self._convert_measurements(old_system, self.measurement_system)
 
