@@ -107,8 +107,9 @@ class DroneSprayingDashboardController(http.Controller):
         
         # Total Invoiced Amount
         invoices = request.env['account.move'].search(domain_invoice + [('state', '=', 'posted')])
-        total_amount = sum(invoices.mapped('amount_total'))
+        total_amount = sum(invoices.mapped('amount_total_signed'))
         invoice_stats['total_amount'] = total_amount
+        invoice_stats['currency'] = request.env.company.currency_id.name
         
         # Farmers list for filter
         farmers = request.env['drone.farmer'].search([])
@@ -152,6 +153,7 @@ class DroneSprayingDashboardController(http.Controller):
                 'partner': inv.partner_id.name,
                 'date': inv.invoice_date.strftime('%Y-%m-%d') if inv.invoice_date else 'Not Set',
                 'amount': inv.amount_total,
+                'currency': inv.currency_id.name,
                 'state': inv.state,
                 'payment_state': inv.payment_state or 'not_paid'
             })

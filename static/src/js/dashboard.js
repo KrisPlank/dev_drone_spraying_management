@@ -126,6 +126,11 @@ export class DroneSprayingDashboard extends Component {
         if (inv.state === 'cancel') return 'Cancelled';
         return 'Draft';
     }
+
+    formatCurrency(amount, currency) {
+        const options = currency ? { style: 'currency', currency } : {};
+        return (amount || 0).toLocaleString(undefined, options);
+    }
 }
 
 DroneSprayingDashboard.template = "dev_drone_spraying_management.DroneSprayingDashboard";

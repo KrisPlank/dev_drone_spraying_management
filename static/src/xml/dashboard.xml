@@ -213,7 +213,7 @@
                             <span class="text-uppercase small fw-semibold text-white-50">Total Revenue (Posted Invoices)</span>
                             <div class="d-flex justify-content-between align-items-end mt-3">
                                 <h2 class="fw-bold mb-0">
-                                    <t t-out="(state.stats.invoice_stats.total_amount || 0).toLocaleString(undefined, {style: 'currency', currency: 'INR'})"/>
+                                    <t t-out="this.formatCurrency(state.stats.invoice_stats.total_amount, state.stats.invoice_stats.currency)"/>
                                 </h2>
                                 <i class="fa fa-money fa-2x opacity-50"/>
                             </div>
@@ -356,7 +356,7 @@
                                             <td><span class="fw-bold text-warning"><t t-out="inv.name"/></span></td>
                                             <td>
                                                 <div class="fw-semibold text-dark"><t t-out="inv.partner"/></div>
-                                                <div class="fw-bold text-dark"><t t-out="(inv.amount || 0).toLocaleString(undefined, {style: 'currency', currency: 'INR'})"/></div>
+                                                <div class="fw-bold text-dark"><t t-out="this.formatCurrency(inv.amount, inv.currency)"/></div>
                                             </td>
                                             <td>
                                                 <span t-att-class="inv.payment_state === 'paid' ? 'badge text-bg-success' : (inv.payment_state === 'in_payment' ? 'badge text-bg-success' : (inv.state === 'posted' ? 'badge text-bg-primary' : (inv.state === 'cancel' ? 'badge text-bg-danger' : 'badge text-bg-secondary')))"
