@@ -1,6 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_drone_farmer_user,access_drone_farmer_user,model_drone_farmer,group_drone_user,1,0,0,0
 access_drone_farmer_manager,access_drone_farmer_manager,model_drone_farmer,group_drone_manager,1,1,1,1
+access_drone_gate_card_user,access_drone_gate_card_user,model_drone_gate_card,group_drone_user,1,0,0,0
+access_drone_gate_card_manager,access_drone_gate_card_manager,model_drone_gate_card,group_drone_manager,1,1,1,1
+access_drone_gate_decision_user,access_drone_gate_decision_user,model_drone_gate_decision,group_drone_user,1,1,1,1
 access_drone_field_user,access_drone_field_user,model_drone_field,group_drone_user,1,0,0,0
 access_drone_field_manager,access_drone_field_manager,model_drone_field,group_drone_manager,1,1,1,1
 access_drone_spraying_service_user,access_drone_spraying_service_user,model_drone_spraying_service,group_drone_user,1,0,0,0

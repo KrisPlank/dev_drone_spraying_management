@@ -9,6 +9,8 @@
 ##############################################################################
 
 from . import farmer
+from . import gate_card
+from . import gate_decision
 from . import field
 from . import service
 from . import drone

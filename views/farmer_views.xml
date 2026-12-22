@@ -66,6 +66,14 @@ For Module Support : devintelle@gmail.com  or Skype : devintelle
                     </group>
 
                     <notebook>
+                        <page string="GATE Cards" name="gate_cards">
+                            <field name="gate_card_ids" context="{'default_farmer_id': id}">
+                                <list>
+                                    <field name="expiration_date"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Fields Details" name="fields">
                             <field name="field_ids" readonly="1">
                                 <list>

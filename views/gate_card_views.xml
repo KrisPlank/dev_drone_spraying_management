@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_drone_gate_card_form" model="ir.ui.view">
+        <field name="name">drone.gate.card.form</field>
+        <field name="model">drone.gate.card</field>
+        <field name="arch" type="xml">
+            <form string="GATE Card">
+                <header>
+                    <button name="action_verify" type="object" string="Verify" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_invalidate" type="object" string="Mark Invalid" invisible="state == 'invalid'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,invalid,expired"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="farmer_id" readonly="id"/>
+                        <field name="certification_number"/>
+                        <field name="expiration_date" readonly="state != 'draft'"/>
+                        <field name="photo" widget="image" readonly="state != 'draft'"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_drone_gate_decision_form" model="ir.ui.view">
+        <field name="name">drone.gate.decision.form</field>
+        <field name="model">drone.gate.decision</field>
+        <field name="arch" type="xml">
+            <form string="GATE Card">
+                <group>
+                    <field name="farmer_id"/>
+                    <field name="card_id" invisible="not card_id"/>
+                    <field name="message" nolabel="1"/>
+                    <field name="can_apply" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply GATE Card" class="oe_highlight" invisible="not can_apply"/>
+                    <button name="action_continue_without" type="object" string="Continue With Tax"/>
+                    <button string="Return" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_sale_order_form_gate_card" model="ir.ui.view">
+        <field name="name">sale.order.form.gate.card</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="gate_card_id" invisible="not gate_card_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_account_move_form_gate_card" model="ir.ui.view">
+        <field name="name">account.move.form.gate.card</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="gate_card_id" invisible="not gate_card_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_expire_gate_cards" model="ir.cron">
+        <field name="name">Expire GATE Cards</field>
+        <field name="model_id" ref="model_drone_gate_card"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_expire_cards()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+    </record>
+</odoo>

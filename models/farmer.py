@@ -28,6 +28,7 @@ class DroneFarmer(models.Model):
     active = fields.Boolean(string="Active", default=True)
     partner_id = fields.Many2one('res.partner', string="Linked Contact", ondelete='restrict', tracking=True)
     field_ids = fields.One2many('drone.field', 'farmer_id', string="Fields")
+    gate_card_ids = fields.One2many('drone.gate.card', 'farmer_id', string="GATE Cards")
     field_count = fields.Integer(string="Field Count", compute="_compute_field_count")
 
     @api.depends('field_ids')

@@ -12,6 +12,7 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+from .gate_decision import gate_decision_action
 from .measurement_units import (
     application_rate_unit_label_for_system,
     get_measurement_system,
@@ -160,7 +161,7 @@ class DroneSprayingRequest(models.Model):
             'crop': self.crop or self.field_id.crop,
             'planned_area': self.planned_area or self.field_id.area,
             'rate': self.sale_order_line_id.price_unit,
-            'tax_id': self.tax_id.id or (
+            'tax_id': (
                 self.sale_order_line_id.tax_ids.id
                 if len(self.sale_order_line_id.tax_ids) == 1 else False
             ),
@@ -188,11 +189,16 @@ class DroneSprayingRequest(models.Model):
         }
 
     def action_create_quote(self):
+        if not self._check_quote_creation():
+            return self._get_quote_action()
+        return gate_decision_action(self, 'quotation')
+
+    def _check_quote_creation(self):
         self.ensure_one()
         if self.state != 'submitted':
             raise ValidationError(_("A quotation can only be created for a submitted service request."))
         if self.sale_order_id and self.sale_order_id.state != 'cancel':
-            return self._get_quote_action()
+            return False
         if not self.farmer_id.partner_id:
             raise ValidationError(_("The selected farmer is not linked to an Odoo Contact (res.partner)."))
         if not self.service_id.product_id:
@@ -206,7 +212,13 @@ class DroneSprayingRequest(models.Model):
             raise ValidationError(
                 _("Enter a requested application rate greater than zero before creating a quotation.")
             )
+        return True
 
+    def _create_quote_with_gate(self, card):
+        if not self._check_quote_creation():
+            return self._get_quote_action()
+        if card and (card.farmer_id != self.farmer_id or not card._is_usable()):
+            raise ValidationError(_("The GATE card is not verified and current for this farmer."))
         product = self.service_id.product_id
         quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.planned_area
         unit_price = (
@@ -234,6 +246,12 @@ class DroneSprayingRequest(models.Model):
             'origin': self.name,
             'order_line': [(0, 0, line_vals)],
         })
+        if card:
+            order.write({
+                'gate_card_id': card.id,
+                'gate_original_tax_ids': [(6, 0, order.order_line[:1].tax_ids.ids)],
+            })
+            order.order_line.write({'tax_ids': [(5, 0, 0)]})
         self.write({
             'sale_order_id': order.id,
             'sale_order_line_id': order.order_line[:1].id,

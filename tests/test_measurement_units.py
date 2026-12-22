@@ -202,7 +202,8 @@ class TestMeasurementUnits(TransactionCase):
         self.assertEqual(self.service.get_pricing_rate(2.0, 39.0), 85.0)
         self.assertEqual(self.service.get_pricing_rate(2.0, 40.0), 125.0)
 
-        self.request.action_create_quote()
+        action = self.request.action_create_quote()
+        self.env['drone.gate.decision'].browse(action['res_id']).action_continue_without()
         line = self.request.sale_order_line_id
         self.assertEqual(line.product_id, product)
         self.assertAlmostEqual(line.product_uom_qty, 2.0)

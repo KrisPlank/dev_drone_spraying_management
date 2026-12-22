@@ -12,6 +12,7 @@ import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 
+from .gate_decision import gate_decision_action
 from .measurement_units import (
     REQUIRE_AFTER_PHOTO_PARAMETER,
     REQUIRE_BEFORE_PHOTO_PARAMETER,
@@ -326,6 +327,10 @@ class DroneSprayingJob(models.Model):
                 rec.request_id.state = 'cancelled'
 
     def action_create_invoice(self):
+        self._check_invoice_creation()
+        return gate_decision_action(self, 'invoice')
+
+    def _check_invoice_creation(self):
         self.ensure_one()
         if self.state != 'completed':
             raise ValidationError(_("Invoices can only be created for completed spraying jobs."))
@@ -337,6 +342,10 @@ class DroneSprayingJob(models.Model):
         if not self.sale_order_line_id:
             raise ValidationError(_("The accepted quotation is missing its spraying service line."))
 
+    def _create_invoice_with_gate(self, card):
+        self._check_invoice_creation()
+        if card and (card.farmer_id != self.farmer_id or not card._is_usable()):
+            raise ValidationError(_("The GATE card is not verified and current for this farmer."))
         service_line = self.sale_order_line_id
         quantity = 1.0 if self.service_id.price_unit == 'fixed' else self.actual_area
         service_line_values = {'product_uom_qty': quantity}
@@ -365,6 +374,7 @@ class DroneSprayingJob(models.Model):
                 'name': _("Discount - Job Ref: %s") % self.name,
                 'price_unit': -self.discount,
             })
+        created_adjustments = self.env['sale.order.line']
         for line_vals in adjustment_lines:
             adjustment_line = self.env['sale.order.line'].create({
                 'order_id': self.sale_order_id.id,
@@ -377,11 +387,22 @@ class DroneSprayingJob(models.Model):
             })
             if adjustment_line.qty_delivered_method == 'manual':
                 adjustment_line.write({'qty_delivered': 1.0})
+            created_adjustments |= adjustment_line
 
         invoices = self.sale_order_id._create_invoices()
         if not invoices:
             raise ValidationError(_("Odoo did not create an invoice for the accepted quotation."))
         invoice = invoices[:1]
+        if card:
+            invoice.invoice_line_ids.write({'tax_ids': [(5, 0, 0)]})
+            invoice.gate_card_id = card
+        elif self.sale_order_id.gate_card_id:
+            invoice_lines = (service_line | created_adjustments).invoice_lines.filtered(
+                lambda line: line.move_id == invoice
+            )
+            invoice_lines.write({
+                'tax_ids': [(6, 0, self.sale_order_id.gate_original_tax_ids.ids)],
+            })
         if self.request_id:
             service_invoice_lines = service_line.invoice_lines.filtered(
                 lambda line: line.move_id == invoice
