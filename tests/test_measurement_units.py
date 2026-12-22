@@ -1,10 +1,15 @@
+from unittest.mock import patch
+
 from odoo.tests import TransactionCase
 from odoo.exceptions import ValidationError
+from werkzeug.exceptions import NotFound
 
+from ..controllers import main as drone_controller
 from ..models.measurement_units import (
     APPLICATION_RATE_FACTORS,
     REQUIRE_AFTER_PHOTO_PARAMETER,
     MEASUREMENT_SYSTEM_PARAMETER,
+    PUBLIC_FORMS_PARAMETER,
     REQUIRE_BEFORE_PHOTO_PARAMETER,
 )
 
@@ -71,6 +76,41 @@ class TestMeasurementUnits(TransactionCase):
         self.settings = self.env['res.config.settings'].create({
             'measurement_system': 'imperial',
         })
+
+    def test_public_forms_setting_can_be_disabled_and_enabled(self):
+        self.parameters.set_param(PUBLIC_FORMS_PARAMETER, False)
+        self.assertTrue(self.env['res.config.settings'].get_values()['public_forms_enabled'])
+        menu = self.env.ref('dev_drone_spraying_management.menu_drone_spraying').with_user(
+            self.env.ref('base.public_user')
+        )
+        settings = self.env['res.config.settings'].create({'public_forms_enabled': False})
+        settings.set_values()
+        self.assertEqual(self.parameters.get_param(PUBLIC_FORMS_PARAMETER), 'False')
+        self.assertFalse(self.env['res.config.settings'].get_values()['public_forms_enabled'])
+        self.assertFalse(menu.is_visible)
+        settings.public_forms_enabled = True
+        settings.set_values()
+        self.assertTrue(self.env['res.config.settings'].get_values()['public_forms_enabled'])
+        self.assertTrue(menu.is_visible)
+
+    def test_public_forms_routes_are_blocked_when_disabled(self):
+        self.parameters.set_param(PUBLIC_FORMS_PARAMETER, 'False')
+        controller = drone_controller.DroneSprayingDashboardController()
+        routes = (
+            (controller.drone_spraying_portal_home, {}),
+            (controller.register_farmer, {}),
+            (controller.get_fields_by_farmer, {'farmer_id': self.request.farmer_id.id}),
+            (controller.submit_drone_booking, {}),
+            (controller.booking_success_page, {'req_no': self.request.name}),
+            (controller.track_service_request, {'req_no': self.request.name}),
+        )
+        with patch.object(drone_controller, 'request') as mocked_request:
+            mocked_request.env = self.env
+            for route, arguments in routes:
+                with self.subTest(route=route.__name__), self.assertRaises(NotFound):
+                    route(**arguments)
+            self.parameters.set_param(PUBLIC_FORMS_PARAMETER, 'True')
+            controller._check_public_forms_enabled()
 
     def test_switching_units_converts_saved_values_and_rates(self):
         self.settings.set_values()

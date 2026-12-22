@@ -5,6 +5,7 @@ from .measurement_units import (
     AREA_FACTORS,
     MASS_FACTORS,
     MEASUREMENT_SYSTEM_PARAMETER,
+    PUBLIC_FORMS_PARAMETER,
     REQUIRE_AFTER_PHOTO_PARAMETER,
     REQUIRE_BEFORE_PHOTO_PARAMETER,
     SPEED_FACTORS,
@@ -35,6 +36,10 @@ class ResConfigSettings(models.TransientModel):
         string="Require After Photo",
         default=True,
     )
+    public_forms_enabled = fields.Boolean(
+        string="Public Spraying Forms",
+        default=True,
+    )
 
     def get_values(self):
         values = super().get_values()
@@ -44,6 +49,9 @@ class ResConfigSettings(models.TransientModel):
             ),
             'require_after_photo': get_boolean_parameter(
                 self.env, REQUIRE_AFTER_PHOTO_PARAMETER
+            ),
+            'public_forms_enabled': get_boolean_parameter(
+                self.env, PUBLIC_FORMS_PARAMETER
             ),
         })
         return values
@@ -59,6 +67,8 @@ class ResConfigSettings(models.TransientModel):
         parameters.set_param(
             REQUIRE_AFTER_PHOTO_PARAMETER, str(self.require_after_photo)
         )
+        parameters.set_param(PUBLIC_FORMS_PARAMETER, str(self.public_forms_enabled))
+        self.env['website.menu'].invalidate_model(['is_visible'])
         if old_system != self.measurement_system:
             self._convert_measurements(old_system, self.measurement_system)
 
@@ -251,4 +261,18 @@ class ResConfigSettings(models.TransientModel):
             f'SELECT id, {column} FROM {table} WHERE {column} IS NOT NULL'
         )
         return self.env.cr.fetchall()
+
+
+class WebsiteMenu(models.Model):
+    _inherit = 'website.menu'
+
+    def _compute_visible(self):
+        super()._compute_visible()
+        if not get_boolean_parameter(self.env, PUBLIC_FORMS_PARAMETER):
+            menu = self.env.ref(
+                'dev_drone_spraying_management.menu_drone_spraying',
+                raise_if_not_found=False,
+            )
+            if menu and menu in self:
+                menu.is_visible = False
 

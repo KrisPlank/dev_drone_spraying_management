@@ -1,6 +1,7 @@
 MEASUREMENT_SYSTEM_PARAMETER = 'dev_drone_spraying_management.measurement_system'
 REQUIRE_BEFORE_PHOTO_PARAMETER = 'dev_drone_spraying_management.require_before_photo'
 REQUIRE_AFTER_PHOTO_PARAMETER = 'dev_drone_spraying_management.require_after_photo'
+PUBLIC_FORMS_PARAMETER = 'dev_drone_spraying_management.public_forms_enabled'
 
 AREA_UNITS = {
     'metric': 'hectare',

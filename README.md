@@ -5,6 +5,15 @@ Go to Setting / apps and search "Drone Spraying Management" and Install
 
 And, you are done with installation. Congratulations!
 
+Public website forms
+--------------------
+
+In Settings under Drone Spraying, use Public Spraying Forms to enable or
+disable the public registration, booking, and request tracking pages. The
+website menu link is hidden while disabled, and direct access to those pages
+and their submission endpoints is blocked. The setting is enabled by default
+and applies to all websites. Internal spraying management remains available.
+
 GATE cards
 ----------
 

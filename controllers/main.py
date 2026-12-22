@@ -9,12 +9,22 @@
 ##############################################################################
 
 import datetime
+from werkzeug.exceptions import NotFound
 from odoo import http, fields, _
 from odoo.http import request
 
-from ..models.measurement_units import area_unit_for_system, get_measurement_system
+from ..models.measurement_units import (
+    PUBLIC_FORMS_PARAMETER,
+    area_unit_for_system,
+    get_boolean_parameter,
+    get_measurement_system,
+)
 
 class DroneSprayingDashboardController(http.Controller):
+
+    def _check_public_forms_enabled(self):
+        if not get_boolean_parameter(request.env, PUBLIC_FORMS_PARAMETER):
+            raise NotFound()
 
     @http.route('/drone_spraying/dashboard_stats', type='json', auth='user')
     def get_dashboard_stats(self, filters=None):
@@ -175,6 +185,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route(['/drone_spraying', '/drone_spraying/home'], type='http', auth='public', website=True)
     def drone_spraying_portal_home(self, **kwargs):
+        self._check_public_forms_enabled()
         measurement_system = get_measurement_system(request.env)
         area_unit = area_unit_for_system(measurement_system)
         area_unit_label = 'Hectares' if measurement_system == 'metric' else 'Acres'
@@ -217,6 +228,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route('/drone_spraying/register_farmer', type='http', auth='public', methods=['POST'], website=True)
     def register_farmer(self, **post):
+        self._check_public_forms_enabled()
         try:
             name = post.get('farmer_name')
             mobile = post.get('farmer_mobile')
@@ -258,6 +270,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route('/drone_spraying/fields_json', type='json', auth='public')
     def get_fields_by_farmer(self, farmer_id):
+        self._check_public_forms_enabled()
         fields_records = request.env['drone.field'].sudo().search([('farmer_id', '=', int(farmer_id)), ('active', '=', True)])
         return [
             {
@@ -272,6 +285,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route('/drone_spraying/book/submit', type='http', auth='public', methods=['POST'], website=True)
     def submit_drone_booking(self, **post):
+        self._check_public_forms_enabled()
         try:
             farmer_id = int(post.get('farmer_id', 0))
             field_id = int(post.get('field_id', 0))
@@ -320,6 +334,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route('/drone_spraying/success', type='http', auth='public', website=True)
     def booking_success_page(self, req_no):
+        self._check_public_forms_enabled()
         req_rec = request.env['drone.spraying.request'].sudo().search([('name', '=', req_no)], limit=1)
         if not req_rec:
             return request.redirect('/drone_spraying')
@@ -327,6 +342,7 @@ class DroneSprayingDashboardController(http.Controller):
 
     @http.route(['/drone_spraying/verify', '/drone_spraying/track'], type='http', auth='public', website=True)
     def track_service_request(self, req_no=None, **kwargs):
+        self._check_public_forms_enabled()
         req_rec = None
         error_msg = None
         jobs = []

@@ -26,6 +26,12 @@
                             <field name="require_after_photo"/>
                         </setting>
                     </block>
+                    <block title="Website" name="website_forms">
+                        <setting string="Public Spraying Forms"
+                                 help="Allow visitors to register, book spraying services, and track requests on the website.">
+                            <field name="public_forms_enabled"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>
