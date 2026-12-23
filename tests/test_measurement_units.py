@@ -83,15 +83,37 @@ class TestMeasurementUnits(TransactionCase):
         menu = self.env.ref('dev_drone_spraying_management.menu_drone_spraying').with_user(
             self.env.ref('base.public_user')
         )
+        website = self.env['website'].search([], limit=1)
+        website_menus = website.menu_id.child_id.filtered(
+            lambda item: item.url == '/drone_spraying'
+        ).with_user(self.env.ref('base.public_user'))
+        self.assertTrue(website_menus, "The website should have its own spraying menu")
+        alternate_menu = self.env['website.menu'].create({
+            'name': 'Spraying home',
+            'url': '/drone_spraying/home',
+            'website_id': website.id,
+            'parent_id': website.menu_id.id,
+        }).with_user(self.env.ref('base.public_user'))
+        other_menu = self.env['website.menu'].create({
+            'name': 'Other menu',
+            'url': '/another_page',
+            'website_id': website.id,
+            'parent_id': website.menu_id.id,
+        }).with_user(self.env.ref('base.public_user'))
         settings = self.env['res.config.settings'].create({'public_forms_enabled': False})
         settings.set_values()
         self.assertEqual(self.parameters.get_param(PUBLIC_FORMS_PARAMETER), 'False')
         self.assertFalse(self.env['res.config.settings'].get_values()['public_forms_enabled'])
         self.assertFalse(menu.is_visible)
+        self.assertFalse(any(website_menus.mapped('is_visible')))
+        self.assertFalse(alternate_menu.is_visible)
+        self.assertTrue(other_menu.is_visible)
         settings.public_forms_enabled = True
         settings.set_values()
         self.assertTrue(self.env['res.config.settings'].get_values()['public_forms_enabled'])
         self.assertTrue(menu.is_visible)
+        self.assertTrue(all(website_menus.mapped('is_visible')))
+        self.assertTrue(alternate_menu.is_visible)
 
     def test_public_forms_routes_are_blocked_when_disabled(self):
         self.parameters.set_param(PUBLIC_FORMS_PARAMETER, 'False')

@@ -28,7 +28,7 @@
                     </block>
                     <block title="Website" name="website_forms">
                         <setting string="Public Spraying Forms"
-                                 help="Allow visitors to register, book spraying services, and track requests on the website.">
+                                 help="Allow visitors to register, book spraying services, and track requests on the website. Disabling this also hides the website menu link.">
                             <field name="public_forms_enabled"/>
                         </setting>
                     </block>

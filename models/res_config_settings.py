@@ -59,6 +59,7 @@ class ResConfigSettings(models.TransientModel):
     def set_values(self):
         self.ensure_one()
         old_system = get_measurement_system(self.env)
+        old_public_forms_enabled = get_boolean_parameter(self.env, PUBLIC_FORMS_PARAMETER)
         super().set_values()
         parameters = self.env['ir.config_parameter'].sudo()
         parameters.set_param(
@@ -69,6 +70,8 @@ class ResConfigSettings(models.TransientModel):
         )
         parameters.set_param(PUBLIC_FORMS_PARAMETER, str(self.public_forms_enabled))
         self.env['website.menu'].invalidate_model(['is_visible'])
+        if old_public_forms_enabled != self.public_forms_enabled:
+            self.env.registry.clear_cache('templates')
         if old_system != self.measurement_system:
             self._convert_measurements(old_system, self.measurement_system)
 
@@ -273,6 +276,7 @@ class WebsiteMenu(models.Model):
                 'dev_drone_spraying_management.menu_drone_spraying',
                 raise_if_not_found=False,
             )
-            if menu and menu in self:
-                menu.is_visible = False
+            for item in self:
+                if item == menu or item.url in ('/drone_spraying', '/drone_spraying/home'):
+                    item.is_visible = False
 
